@@ -45,6 +45,12 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
   @state() private _data?: EnergyData;
   @state() private _width = 0;
 
+  private _uid = Math.random().toString(36).slice(2, 8);
+
+  private _svgId(name: string): string {
+    return `${this._uid}-${name}`;
+  }
+
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
     await import('./ui-editor/ui-editor');
     return document.createElement('energy-flow-card-plus-editor');
@@ -1213,7 +1219,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       ${this.showLine(nonFossilFuelenergy || 0)
                         ? html`
                             <svg width="80" height="30">
-                              <path d="M40 -10 v40" class="low-carbon" id="low-carbon" />
+                              <path d="M40 -10 v40" class="low-carbon" id="${this._svgId('low-carbon')}" />
                               ${hasNonFossilFuelUsage
                                 ? svg`<circle
                               r="2.4"
@@ -1225,7 +1231,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                   repeatCount="indefinite"
                                   calcMode="linear"
                                 >
-                                  <mpath xlink:href="#low-carbon" />
+                                  <mpath xlink:href="#${this._svgId('low-carbon')}" />
                                 </animateMotion>
                             </circle>`
                                 : ''}
@@ -1294,7 +1300,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       ${this.showLine(individual2.state || 0)
                         ? html`
                             <svg width="80" height="30">
-                              <path d="M40 -10 v50" id="individual2" />
+                              <path d="M40 -10 v50" id="${this._svgId('individual2')}" />
                               ${individual2.state
                                 ? svg`<circle
                               r="2.4"
@@ -1308,7 +1314,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                 keyPoints=${entities.individual2?.inverted_animation ? '0;1' : '1;0'}
                                 keyTimes="0;1"
                               >
-                                <mpath xlink:href="#individual2" />
+                                <mpath xlink:href="#${this._svgId('individual2')}" />
                               </animateMotion>
                             </circle>`
                                 : ''}
@@ -1347,7 +1353,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       ${this.showLine(individual1.state || 0)
                         ? html`
                             <svg width="80" height="30">
-                              <path d="M40 -10 v40" id="individual1" />
+                              <path d="M40 -10 v40" id="${this._svgId('individual1')}" />
                               ${individual1.state
                                 ? svg`<circle
                                 r="2.4"
@@ -1362,7 +1368,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                   keyTimes="0;1"
 
                                 >
-                                  <mpath xlink:href="#individual1" />
+                                  <mpath xlink:href="#${this._svgId('individual1')}" />
                                 </animateMotion>
                               </circle>`
                                 : ''}
@@ -1631,7 +1637,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       ${this.showLine(individual1.state || 0)
                         ? html`
                             <svg width="80" height="30">
-                              <path d="M40 40 v-40" id="individual1" />
+                              <path d="M40 40 v-40" id="${this._svgId('individual1')}" />
                               ${individual1.state
                                 ? svg`<circle
                                 r="2.4"
@@ -1645,7 +1651,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                   keyPoints=${entities.individual1?.inverted_animation ? '0;1' : '1;0'}
                                   keyTimes="0;1"
                                 >
-                                  <mpath xlink:href="#individual1" />
+                                  <mpath xlink:href="#${this._svgId('individual1')}" />
                                 </animateMotion>
                               </circle>`
                                 : ''}
@@ -1690,7 +1696,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               >
                 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" id="solar-home-flow">
                   <path
-                    id="solar"
+                    id="${this._svgId('solar')}"
                     class="solar"
                     d="M${battery.has ? 55 : 53},0 v${grid.has ? 15 : 17} c0,${battery.has ? '30 10,30 30,30' : '35 10,35 30,35'} h25"
                     vector-effect="non-scaling-stroke"
@@ -1706,7 +1712,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                               repeatCount="indefinite"
                               calcMode="linear"
                             >
-                              <mpath xlink:href="#solar" />
+                              <mpath xlink:href="#${this._svgId('solar')}" />
                             </animateMotion>
                           </circle>`
                     : ''}
@@ -1722,7 +1728,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               >
                 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" id="solar-grid-flow">
                   <path
-                    id="return"
+                    id="${this._svgId('return')}"
                     class="return"
                     d="M${battery.has ? 45 : 47},0 v15 c0,${battery.has ? '30 -10,30 -30,30' : '35 -10,35 -30,35'} h-20"
                     vector-effect="non-scaling-stroke"
@@ -1738,7 +1744,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                           repeatCount="indefinite"
                           calcMode="linear"
                         >
-                          <mpath xlink:href="#return" />
+                          <mpath xlink:href="#${this._svgId('return')}" />
                         </animateMotion>
                       </circle>`
                     : ''}
@@ -1759,7 +1765,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                   id="solar-battery-flow"
                   class="flat-line"
                 >
-                  <path id="battery-solar" class="battery-solar" d="M50,0 V100" vector-effect="non-scaling-stroke"></path>
+                  <path id="${this._svgId('battery-solar')}" class="battery-solar" d="M50,0 V100" vector-effect="non-scaling-stroke"></path>
                   ${solar.state.toBattery
                     ? svg`<circle
                             r="1"
@@ -1771,7 +1777,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                               repeatCount="indefinite"
                               calcMode="linear"
                             >
-                              <mpath xlink:href="#battery-solar" />
+                              <mpath xlink:href="#${this._svgId('battery-solar')}" />
                             </animateMotion>
                           </circle>`
                     : ''}
@@ -1792,7 +1798,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                   id="grid-home-flow"
                   class="flat-line"
                 >
-                  <path class="grid" id="grid" d="M0,${battery.has ? 50 : solar.has ? 56 : 53} H100" vector-effect="non-scaling-stroke"></path>
+                  <path class="grid" id="${this._svgId('grid')}" d="M0,${battery.has ? 50 : solar.has ? 56 : 53} H100" vector-effect="non-scaling-stroke"></path>
                   ${grid.state.fromGrid
                     ? svg`<circle
                     r="1"
@@ -1804,7 +1810,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       repeatCount="indefinite"
                       calcMode="linear"
                     >
-                      <mpath xlink:href="#grid" />
+                      <mpath xlink:href="#${this._svgId('grid')}" />
                     </animateMotion>
                   </circle>`
                     : ''}
@@ -1820,7 +1826,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               >
                 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" id="battery-home-flow">
                   <path
-                    id="battery-home"
+                    id="${this._svgId('battery-home')}"
                     class="battery-home"
                     d="M55,100 v-${grid.has ? 15 : 17} c0,-30 10,-30 30,-30 h20"
                     vector-effect="non-scaling-stroke"
@@ -1836,7 +1842,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                           repeatCount="indefinite"
                           calcMode="linear"
                         >
-                          <mpath xlink:href="#battery-home" />
+                          <mpath xlink:href="#${this._svgId('battery-home')}" />
                         </animateMotion>
                       </circle>`
                     : ''}
@@ -1852,7 +1858,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               >
                 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" id="battery-grid-flow">
                   <path
-                    id="battery-grid"
+                    id="${this._svgId('battery-grid')}"
                     class=${classMap({
                       'battery-from-grid': Boolean(grid.state.toBattery),
                       'battery-to-grid': Boolean(battery.state.toGrid),
@@ -1872,7 +1878,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       keyPoints="1;0" keyTimes="0;1"
                       calcMode="linear"
                     >
-                      <mpath xlink:href="#battery-grid" />
+                      <mpath xlink:href="#${this._svgId('battery-grid')}" />
                     </animateMotion>
                   </circle>`
                     : ''}
@@ -1887,7 +1893,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                           repeatCount="indefinite"
                           calcMode="linear"
                         >
-                          <mpath xlink:href="#battery-grid" />
+                          <mpath xlink:href="#${this._svgId('battery-grid')}" />
                         </animateMotion>
                       </circle>`
                     : ''}
