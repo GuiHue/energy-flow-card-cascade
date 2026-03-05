@@ -7,9 +7,9 @@
 
 ### Prep
 
-- [ ] **PREP-01**: Fix duplicate type definitions (EntityType union in types.ts vs config types)
-- [ ] **PREP-02**: Fix CSS variable typo `--cirlce-grid-color` → `--circle-grid-color`
-- [ ] **PREP-03**: Fix `seconday_info` typo in type definitions
+- [x] **PREP-01**: Fix duplicate type definitions (EntityType union in types.ts vs config types)
+- [x] **PREP-02**: Fix CSS variable typo `--cirlce-grid-color` → `--circle-grid-color`
+- [x] **PREP-03**: Fix `seconday_info` typo in type definitions
 - [ ] **PREP-04**: Scope SVG element IDs per card instance to prevent collisions when multiple cards are on one dashboard
 
 ### SVG Flow System
@@ -80,9 +80,9 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PREP-01 | Phase 1 | Pending |
-| PREP-02 | Phase 1 | Pending |
-| PREP-03 | Phase 1 | Pending |
+| PREP-01 | Phase 1 | Complete |
+| PREP-02 | Phase 1 | Complete |
+| PREP-03 | Phase 1 | Complete |
 | PREP-04 | Phase 1 | Pending |
 | SVG-01 | Phase 2 | Pending |
 | SVG-02 | Phase 2 | Pending |

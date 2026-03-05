@@ -90,7 +90,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Prep and Type Cleanup | 0/2 | Not started | - |
+| 1. Prep and Type Cleanup | 1/2 | In Progress|  |
 | 2. Inline SVG Migration | 0/3 | Not started | - |
 | 3. MK8 Entity Rendering | 0/3 | Not started | - |
 | 4. Visual Editor and Localization | 0/2 | Not started | - |
