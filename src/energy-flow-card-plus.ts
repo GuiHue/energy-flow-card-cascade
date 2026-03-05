@@ -105,6 +105,18 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
   }
 
   public setConfig(config: EnergyFlowCardPlusConfig): void {
+    // Migrate deprecated seconday_info typo field
+    const fossilConfig = config.entities?.fossil_fuel_percentage as any;
+    if (fossilConfig?.seconday_info !== undefined) {
+      if (fossilConfig.secondary_info === undefined) {
+        fossilConfig.secondary_info = fossilConfig.seconday_info;
+      }
+      console.warn(
+        '[energy-flow-card-plus] "seconday_info" is deprecated in fossil_fuel_percentage. ' +
+          'Please update your YAML to use "secondary_info" instead.',
+      );
+    }
+
     if (typeof config !== 'object') {
       throw new Error(localize('common.invalid_configuration'));
     } else if (!config.entities || (!config.entities?.battery?.entity && !config.entities?.grid?.entity && !config.entities?.solar?.entity)) {

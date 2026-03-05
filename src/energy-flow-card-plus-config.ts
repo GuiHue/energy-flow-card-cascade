@@ -74,7 +74,6 @@ export interface EntitiesConfig {
     unit_white_space?: boolean;
     decimals?: number;
     calculate_flow_rate?: boolean | number;
-    seconday_info: SecondaryInfoType;
   };
   individual1?: IndividualDeviceType;
   individual2?: IndividualDeviceType;
