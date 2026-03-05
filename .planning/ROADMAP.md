@@ -28,11 +28,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. CSS variable `--circle-grid-color` is spelled correctly throughout all style definitions
   3. `secondary_info` is spelled correctly in all type definitions and config references
   4. Multiple energy-flow-card-plus cards on one dashboard render SVG flow dots independently without visual glitches
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Consolidate duplicate types, fix CSS variable typo, fix config field typo with migration
+- [ ] 01-02-PLAN.md — Scope SVG element IDs per card instance to prevent multi-card animation collisions
 
 ### Phase 2: Inline SVG Migration
 **Goal**: All existing flow lines render via inline SVGs with pixel coordinates in spacer divs, the overlay system is fully removed, and existing single-grid configs look identical
