@@ -1,6 +1,7 @@
-import { ActionConfig, BaseActionConfig, HapticType, LovelaceCard, LovelaceCardConfig, LovelaceCardEditor } from 'custom-card-helpers';
+import { ActionConfig, BaseActionConfig, HapticType, LovelaceCard, LovelaceCardEditor } from 'custom-card-helpers';
 import { HassEntity, HassServiceTarget } from 'home-assistant-js-websocket';
 import { UNIT_PREFIXES } from './const';
+import { EnergyFlowCardPlusConfig } from './energy-flow-card-plus-config';
 
 declare global {
   interface HTMLElementTagNameMap {
@@ -72,28 +73,6 @@ export interface SectionConfig {
   sort_by?: 'state';
   sort_dir?: 'asc' | 'desc';
   min_width?: string;
-}
-
-export interface EnergyFlowCardPlusConfig extends LovelaceCardConfig {
-  type: string;
-  autoconfig?: {
-    print_yaml?: boolean;
-  };
-  title?: string;
-  sections?: SectionConfig[];
-  unit_prefix?: '' | keyof typeof UNIT_PREFIXES;
-  round?: number;
-  height?: number;
-  wide?: boolean;
-  show_icons?: boolean;
-  show_names?: boolean;
-  show_states?: boolean;
-  show_units?: boolean;
-  energy_date_selection?: boolean;
-  min_box_height?: number;
-  min_box_distance?: number;
-  throttle?: number;
-  min_state?: number;
 }
 
 export interface Section {

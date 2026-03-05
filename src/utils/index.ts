@@ -7,11 +7,11 @@ import {
   Config,
   Connection,
   ConnectionState,
-  EnergyFlowCardPlusConfig,
   EntityConfigOrStr,
   Section,
   SectionConfig,
 } from '../types';
+import { EnergyFlowCardPlusConfig } from '../energy-flow-card-plus-config';
 
 export function cloneObj<T extends Record<string, unknown>>(obj: T): T {
   return JSON.parse(JSON.stringify(obj));
