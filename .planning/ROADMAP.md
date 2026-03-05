@@ -1,0 +1,100 @@
+# Roadmap: Energy Flow Card Cascade — MK8 Support
+
+## Overview
+
+This roadmap delivers MK8 dual-meter support through four phases: cleaning up tech debt that would compound during the migration, replacing the overlay SVG system with inline SVGs (the architectural prerequisite for variable column counts), adding the MK8 entity rendering with grid split and intermediate consumers, and finally building the visual editor with localization. Each phase delivers a verifiable capability and unblocks the next.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: Prep and Type Cleanup** - Fix tech debt (duplicate types, typos, SVG ID collisions) before the risky SVG migration
+- [ ] **Phase 2: Inline SVG Migration** - Replace overlay SVG flow lines with inline pixel-coordinate SVGs and adaptive column layout
+- [ ] **Phase 3: MK8 Entity Rendering** - Add gridMain/gridHouse split, intermediate consumers, all MK8 flow lines and energy calculations
+- [ ] **Phase 4: Visual Editor and Localization** - Build editor pages for grid_main, grid_house, intermediates with drag-and-drop, plus all 15 language files
+
+## Phase Details
+
+### Phase 1: Prep and Type Cleanup
+**Goal**: Codebase is clean enough that the SVG migration and MK8 work land on a stable foundation without type confusion or naming collisions
+**Depends on**: Nothing (first phase)
+**Requirements**: PREP-01, PREP-02, PREP-03, PREP-04
+**Success Criteria** (what must be TRUE):
+  1. Only one canonical `EnergyFlowCardPlusConfig` type exists and all imports reference it
+  2. CSS variable `--circle-grid-color` is spelled correctly throughout all style definitions
+  3. `secondary_info` is spelled correctly in all type definitions and config references
+  4. Multiple energy-flow-card-plus cards on one dashboard render SVG flow dots independently without visual glitches
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: TBD
+- [ ] 01-02: TBD
+
+### Phase 2: Inline SVG Migration
+**Goal**: All existing flow lines render via inline SVGs with pixel coordinates in spacer divs, the overlay system is fully removed, and existing single-grid configs look identical
+**Depends on**: Phase 1
+**Requirements**: SVG-01, SVG-02, SVG-03, SVG-04, SVG-05, SVG-06, SVG-07, SVG-08, SVG-09, SVG-10
+**Success Criteria** (what must be TRUE):
+  1. A dashboard with an existing single-grid config (solar + battery + grid + home) renders all flow lines with animated dots identically to the pre-migration version
+  2. Flow lines dynamically resize when the card width changes (browser resize, panel mode toggle) without requiring a page reload
+  3. No `.lines` overlay divs or related CSS rules remain in the codebase
+  4. Multiple cards on one dashboard each display their own independent flow animations without cross-card interference
+  5. Curved paths (solar-to-home, solar-to-grid, battery-to-home, battery-to-grid) and straight paths (grid-to-home) all render correctly
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: TBD
+- [ ] 02-02: TBD
+- [ ] 02-03: TBD
+
+### Phase 3: MK8 Entity Rendering
+**Goal**: Users with MK8 metering setups can configure gridMain + gridHouse + up to 2 intermediate consumers and see all energy flows visualized with correct values
+**Depends on**: Phase 2
+**Requirements**: MK8-01, MK8-02, MK8-03, MK8-04, MK8-05, MK8-06, MK8-07, MK8-08, MK8-09, MK8-10, MK8-11, MK8-12
+**Success Criteria** (what must be TRUE):
+  1. User configures gridMain and gridHouse entities in YAML and sees two distinct grid circles with correct power values and icons
+  2. User adds 1-2 intermediate consumers (e.g., heat pump, wallbox) and sees them rendered as circles between the two grid meters with flow lines connecting to both gridMain and gridHouse
+  3. Energy values for intermediate consumers are calculated correctly (gridMain = gridHouse + intermediates) and displayed with proper units
+  4. User can tap/hold/double-tap intermediate circles to trigger configured actions (e.g., navigate to device page)
+  5. A config without gridMain renders the card identically to the existing single-grid layout (no regressions)
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: TBD
+- [ ] 03-02: TBD
+- [ ] 03-03: TBD
+
+### Phase 4: Visual Editor and Localization
+**Goal**: Users can configure all MK8 entities through the visual editor without writing YAML, with all labels localized
+**Depends on**: Phase 3
+**Requirements**: EDIT-01, EDIT-02, EDIT-03, EDIT-04, EDIT-05, EDIT-06, L10N-01
+**Success Criteria** (what must be TRUE):
+  1. User can navigate to grid_house and grid_main sub-pages from the editor sidebar and configure each grid entity using the familiar grid form
+  2. User can add, edit, reorder (drag-and-drop), and delete intermediate devices through a dedicated editor page
+  3. Intermediate device form includes entity picker, name, icon, colors, secondary info, per-flow overrides, and tap action fields
+  4. All new editor labels (grid_house, grid_main, intermediate, flowFromGridHouse, flowFromGridMain) display in the user's language across all 15 supported languages
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD
+- [ ] 04-02: TBD
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Prep and Type Cleanup | 0/2 | Not started | - |
+| 2. Inline SVG Migration | 0/3 | Not started | - |
+| 3. MK8 Entity Rendering | 0/3 | Not started | - |
+| 4. Visual Editor and Localization | 0/2 | Not started | - |
+
+---
+*Roadmap created: 2026-03-05*
+*Last updated: 2026-03-05*
