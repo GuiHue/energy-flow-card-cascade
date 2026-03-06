@@ -94,7 +94,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Prep and Type Cleanup | 2/2 | Complete   | 2026-03-06 |
 | 2. Inline SVG Migration | 3/3 | Complete   | 2026-03-06 |
-| 3. MK8 Entity Rendering | 3/5 | In Progress|  |
+| 3. MK8 Entity Rendering | 4/5 | In Progress|  |
 | 4. Visual Editor and Localization | 0/2 | Not started | - |
 
 ---

@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in_progress
-stopped_at: Completed 03-03-PLAN.md
-last_updated: "2026-03-06T22:03:00.000Z"
+status: completed
+stopped_at: Completed 03-04-PLAN.md
+last_updated: "2026-03-06T21:40:05.283Z"
 last_activity: 2026-03-06 — Completed plan 03-03 MK8 core rendering (gridMain, intermediates, energy calc wiring)
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 10
-  completed_plans: 7
+  completed_plans: 9
   percent: 100
 ---
 
@@ -26,9 +26,9 @@ See: .planning/PROJECT.md (updated 2026-03-05)
 ## Current Position
 
 Phase: 3 of 4 (MK8 Entity Rendering) -- in progress
-Plan: 3 of 3 in current phase (just completed, Phase 03 complete)
-Status: Phase 03 complete, ready for Phase 04
-Last activity: 2026-03-06 — Completed plan 03-03 MK8 core rendering (gridMain, intermediates, energy calc wiring)
+Plan: 4 of 4 in current phase (just completed, Phase 03 fully complete)
+Status: Phase 03 complete (all 4 plans done), ready for Phase 04
+Last activity: 2026-03-06 — Completed plan 03-04 MK8 flow lines (Col2 spacer SVGs: horizontal + 4 intermediate curves)
 
 Progress: [██████████] 100%
 
@@ -54,6 +54,7 @@ Progress: [██████████] 100%
 | Phase 03-mk8-entity-rendering P03 | 9 | 3 tasks | 1 files |
 | Phase 03-mk8-entity-rendering P02 | 2 | 2 tasks | 4 files |
 | Phase 03-mk8-entity-rendering P01 | 3 | 2 tasks | 5 files |
+| Phase 03-mk8-entity-rendering P04 | 1 | 2 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -81,6 +82,8 @@ Recent decisions affecting current work:
 - [Phase 03-03]: newDur typed as Record<string,number> to allow dynamic MK8 intermediate animation duration entries
 - [Phase 03-03]: intermediate secondary object includes displayZero/decimals/displayZeroTolerance for Individual type cast compatibility in individualSecondarySpan
 - [Phase 03-03]: Grid icon updated in two places -- initial construction guard AND post-power-outage check -- both pass gridMain.has to computeFieldIcon default arg
+- [Phase 03-mk8-entity-rendering]: Intermediate curves use keyPoints=1;0 to reverse dot direction -- paths drawn from intermediate outward, so reversal makes dot flow from grid toward intermediate
+- [Phase 03-mk8-entity-rendering]: Arc geometry A40,40 0 0,0/1 and coordinate values reused exactly from solar/battery curves -- intermediate slots at same row positions relative to Col2 spacer
 
 ### Pending Todos
 
@@ -93,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T22:03:00.000Z
-Stopped at: Completed 03-03-PLAN.md
+Last session: 2026-03-06T21:40:05.281Z
+Stopped at: Completed 03-04-PLAN.md
 Resume file: None
