@@ -1527,7 +1527,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       ${battery.has && solar.has && this.showLine(solar.state.toBattery || 0)
                         ? html`<svg width="80" height="30"
                             style="overflow:visible;pointer-events:none">
-                            <path d="M40 -10 v150"
+                            <path d="M40 -10 v${gridMain.has ? 190 : 150}"
                               id="${this._svgId('battery-solar')}"
                               class="battery-solar"
                               vector-effect="non-scaling-stroke" />
@@ -1772,7 +1772,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                 ${gridMain.has && intermediateObjs[0]?.has && this.showLine(intermediateObjs[0].state || 0)
                   ? html`<svg width="80" height="80"
                       style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
-                      <path d="M47 160 V85 A40,40 0 0,1 87 45 H${rightReach}"
+                      <path d="M47 200 V125 A40,40 0 0,1 87 45 H${rightReach}"
                         id="${this._svgId('house-to-intermediate0')}"
                         class="intermediate-0"
                         vector-effect="non-scaling-stroke" />
@@ -1790,7 +1790,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                 ${gridMain.has && intermediateObjs[0]?.has && this.showLine(intermediateObjs[0].state || 0)
                   ? html`<svg width="80" height="80"
                       style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
-                      <path d="M37 160 V85 A40,40 0 0,0 -3 45 H${leftReach - 20}"
+                      <path d="M37 200 V125 A40,40 0 0,0 -3 45 H${leftReach - 20}"
                         id="${this._svgId('main-to-intermediate0')}"
                         class="intermediate-0"
                         vector-effect="non-scaling-stroke" />
@@ -1923,7 +1923,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               ${battery.has && this.showLine(battery.state.toHome)
                 ? html`<svg width="80" height="80"
                     style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
-                    <path d="M47 160 V85 A40,40 0 0,1 87 45 H${rightReach}"
+                    <path d="M47 ${gridMain.has ? 200 : 160} V${gridMain.has ? 125 : 85} A40,40 0 0,1 87 45 H${rightReach}"
                       id="${this._svgId('battery-home')}"
                       class="battery-home"
                       vector-effect="non-scaling-stroke" />
@@ -1940,7 +1940,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               ${grid.has && battery.has && this.showLine(Math.max(grid.state.toBattery || 0, battery.state.toGrid || 0))
                 ? html`<svg width="80" height="80"
                     style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
-                    <path d="M37 160 V85 A40,40 0 0,0 -3 45 H${leftReach - 20}"
+                    <path d="M37 ${gridMain.has ? 200 : 160} V${gridMain.has ? 125 : 85} A40,40 0 0,0 -3 45 H${leftReach - 20}"
                       id="${this._svgId('battery-grid')}"
                       class=${classMap({
                         'battery-from-grid': Boolean(grid.state.toBattery),
