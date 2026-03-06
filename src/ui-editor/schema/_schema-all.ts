@@ -40,6 +40,8 @@ export const cardConfigStruct = assign(
       fossil_fuel_percentage: optional(any()),
       individual1: optional(any()),
       individual2: optional(any()),
+      grid_main: optional(any()),
+      intermediates: optional(any()),
     }),
   }),
 );

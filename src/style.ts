@@ -28,6 +28,17 @@ export const styles = css`
     --secondary-text-grid-color: var(--primary-text-color);
     --secondary-text-home-color: var(--primary-text-color);
     --secondary-text-non-fossil-color: var(--primary-text-color);
+    --circle-grid-main-color: var(--energy-grid-consumption-color, #488fc2);
+    --icon-grid-main-color: var(--energy-grid-consumption-color, #488fc2);
+    --secondary-text-grid-main-color: var(--primary-text-color);
+    --intermediate-0-color: #4db6ac;
+    --icon-intermediate-0-color: var(--intermediate-0-color, #4db6ac);
+    --text-intermediate-0-color: var(--primary-text-color);
+    --secondary-text-intermediate-0-color: var(--primary-text-color);
+    --intermediate-1-color: #7986cb;
+    --icon-intermediate-1-color: var(--intermediate-1-color, #7986cb);
+    --text-intermediate-1-color: var(--primary-text-color);
+    --secondary-text-intermediate-1-color: var(--primary-text-color);
   }
   :root {
   }
@@ -336,6 +347,72 @@ export const styles = css`
 
   .home span.secondary-info {
     color: var(--secondary-text-home-color);
+  }
+
+  .circle-container.grid-main {
+    margin: 0 4px;
+    height: 130px;
+  }
+  .grid-main .circle {
+    border-color: var(--circle-grid-main-color);
+  }
+  .grid-main ha-icon:not(.small) {
+    color: var(--icon-grid-main-color);
+  }
+  circle.grid-main,
+  path.grid-main {
+    stroke: var(--energy-grid-consumption-color);
+  }
+  circle.grid-main {
+    stroke-width: 4;
+    fill: var(--energy-grid-consumption-color);
+  }
+  .grid-main span.secondary-info {
+    color: var(--secondary-text-grid-main-color);
+  }
+
+  .circle-container.intermediate {
+    height: 130px;
+  }
+  .intermediate-0 .circle {
+    border-color: var(--intermediate-0-color);
+  }
+  .intermediate-0 ha-icon:not(.small) {
+    color: var(--icon-intermediate-0-color);
+  }
+  .intermediate-0 path,
+  .intermediate-0 circle {
+    stroke: var(--intermediate-0-color);
+  }
+  circle.intermediate-0 {
+    stroke-width: 4;
+    fill: var(--intermediate-0-color);
+  }
+  .intermediate-0 .circle {
+    color: var(--text-intermediate-0-color);
+  }
+  .intermediate-0 span.secondary-info {
+    color: var(--secondary-text-intermediate-0-color);
+  }
+  .intermediate-1 .circle {
+    border-color: var(--intermediate-1-color);
+  }
+  .intermediate-1 ha-icon:not(.small) {
+    color: var(--icon-intermediate-1-color);
+  }
+  .intermediate-1 path,
+  .intermediate-1 circle {
+    stroke: var(--intermediate-1-color);
+  }
+  circle.intermediate-1 {
+    stroke-width: 4;
+    fill: var(--intermediate-1-color);
+  }
+  .intermediate-1 .circle {
+    color: var(--text-intermediate-1-color);
+  }
+  .intermediate-1 span.secondary-info {
+    color: var(--secondary-text-intermediate-1-color);
   }
 
   #battery-state-of-charge-text {
