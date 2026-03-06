@@ -17,6 +17,7 @@ import { styles } from './style';
 import { defaultValues, getDefaultConfig } from './utils/get-default-config';
 import getElementWidth from './utils/get-element-width';
 import { computeFlowGeometry, computeFlowCoords } from './utils/computeFlowGeometry';
+import { computeEnergyFlows } from './utils/computeEnergyFlows';
 import { EntitiesConfig, EnergyFlowCardPlusConfig } from './energy-flow-card-plus-config';
 
 registerCustomCard({
@@ -467,6 +468,61 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       },
     };
 
+    // ---- MK8: gridMain state object ----
+    const gridMain = {
+      entity: entities.grid_main?.entity,
+      has: entities?.grid_main?.entity !== undefined,
+      hasReturnToGrid: !!entities.grid_main?.entity?.production,
+      state: {
+        fromGrid: 0 as number, // consumption
+        toGrid: initialNumericState, // production
+        toBattery: initialNumericState,
+        toHome: initialNumericState,
+      },
+      powerOutage: {
+        has: this.hasField(entities.grid_main?.power_outage, true),
+        isOutage:
+          (entities.grid_main && entities.grid_main.power_outage?.entity && this.hass.states[entities.grid_main.power_outage.entity]?.state) ===
+          (entities.grid_main?.power_outage?.state_alert ?? 'on'),
+        icon: entities.grid_main?.power_outage?.icon_alert || 'mdi:transmission-tower-off',
+        name: entities.grid_main?.power_outage?.label_alert ?? html`Power<br />Outage`,
+      },
+      icon: this.computeFieldIcon(entities.grid_main, 'mdi:transmission-tower'),
+      name: this.computeFieldName(entities.grid_main, 'Grid Main') as string | TemplateResult<1>,
+      mainEntity: Array.isArray(entities?.grid_main?.entity?.consumption)
+        ? entities?.grid_main?.entity?.consumption[0]
+        : typeof entities?.grid_main?.entity?.consumption === 'string'
+        ? entities?.grid_main?.entity?.consumption
+        : Array.isArray(entities?.grid_main?.entity?.production)
+        ? entities?.grid_main?.entity?.production[0]
+        : typeof entities?.grid_main?.entity?.production === 'string'
+        ? entities?.grid_main?.entity?.production
+        : undefined,
+      color: {
+        fromGrid: entities.grid_main?.color?.consumption,
+        toGrid: entities.grid_main?.color?.production,
+        icon_type: entities.grid_main?.color_icon,
+        circle_type: entities.grid_main?.color_circle,
+      },
+      secondary: {
+        entity: entities.grid_main?.secondary_info?.entity,
+        template: entities.grid_main?.secondary_info?.template,
+        has: this.hasField(entities.grid_main?.secondary_info, true),
+        state: initialSecondaryState,
+        icon: entities.grid_main?.secondary_info?.icon,
+        unit: entities.grid_main?.secondary_info?.unit_of_measurement,
+        unit_white_space: entities.grid_main?.secondary_info?.unit_white_space,
+        color: {
+          type: entities.grid_main?.secondary_info?.color_value,
+        },
+      },
+    };
+
+    // When gridMain is present, repurpose the default grid icon to show it's the house meter
+    if (gridMain.has) {
+      grid.icon = this.computeFieldIcon(entities.grid, 'mdi:home-lightning-bolt');
+    }
+
     const solar = {
       entity: entities.solar?.entity as string | undefined,
       mainEntity: Array.isArray(entities.solar?.entity) ? entities.solar?.entity[0] : entities.solar?.entity,
@@ -578,6 +634,38 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
 
     type Individual = typeof individual2 & typeof individual1;
 
+    // ---- MK8: intermediate state objects (0-2) ----
+    const intermediateObjs = (entities.intermediates || []).slice(0, 2).map((config, index) => ({
+      entity: config?.entity,
+      mainEntity: Array.isArray(config?.entity) ? config?.entity[0] : (config?.entity as string | undefined),
+      has: config?.entity !== undefined,
+      displayZero: config?.display_zero,
+      displayZeroTolerance: config?.display_zero_tolerance,
+      state: initialNumericState as number | null,
+      icon: this.computeFieldIcon(config, index === 0 ? 'mdi:heat-pump' : 'mdi:ev-station'),
+      name: this.computeFieldName(config, `Intermediate ${index + 1}`),
+      color: config?.color,
+      unit: config?.unit_of_measurement,
+      unit_white_space: config?.unit_white_space,
+      decimals: config?.decimals,
+      invertAnimation: config?.inverted_animation || false,
+      showDirection: config?.show_direction || false,
+      calculateFlowRate: config?.calculate_flow_rate,
+      flowFromGridHouse: config?.flowFromGridHouse,
+      flowFromGridMain: config?.flowFromGridMain,
+      secondary: {
+        entity: config?.secondary_info?.entity,
+        template: config?.secondary_info?.template,
+        has: this.hasField(config?.secondary_info, true),
+        state: initialSecondaryState,
+        icon: config?.secondary_info?.icon,
+        unit: config?.secondary_info?.unit_of_measurement,
+        unit_white_space: config?.secondary_info?.unit_white_space,
+        color_value: config?.secondary_info?.color_value,
+        energyDateSelection: config?.secondary_info?.energy_date_selection || false,
+      },
+    }));
+
     const nonFossil = {
       entity: entities.fossil_fuel_percentage?.entity,
       mainEntity: Array.isArray(entities.fossil_fuel_percentage?.entity)
@@ -662,8 +750,9 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     }
 
     // Update Icon of Grid depending on Power Outage and other user configurations (computeFieldIcon)
+    // When gridMain is present, grid acts as gridHouse so default icon changes to mdi:home-lightning-bolt
     grid.icon = !grid.powerOutage.isOutage
-      ? this.computeFieldIcon(entities.grid, 'mdi:transmission-tower')
+      ? this.computeFieldIcon(entities.grid, gridMain.has ? 'mdi:home-lightning-bolt' : 'mdi:transmission-tower')
       : entities?.grid?.power_outage?.icon_alert || 'mdi:transmission-tower-off';
 
     // Update and Set Color of Grid Icon
@@ -707,6 +796,83 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
           : 'var(--energy-grid-return-color)'
         : 'var(--energy-grid-consumption-color)',
     );
+
+    // ---- MK8: Update State Values of gridMain ----
+    if (gridMain.has) {
+      if (typeof entities.grid_main!.entity === 'string') {
+        if (this.entityInverted('grid')) {
+          gridMain.state.fromGrid = Math.abs(Math.min(this.getEntityStateWatthours(entities.grid_main?.entity), 0));
+        } else {
+          gridMain.state.fromGrid = Math.max(this.getEntityStateWatthours(entities.grid_main?.entity), 0);
+        }
+      } else {
+        gridMain.state.fromGrid = this.getEntityStateWatthours(entities.grid_main!.entity!.consumption);
+      }
+      if (gridMain.hasReturnToGrid) {
+        gridMain.state.toGrid = this.getEntityStateWatthours(entities.grid_main?.entity.production);
+      }
+
+      // Set gridMain CSS custom properties (separate namespace from existing grid)
+      this.style.setProperty(
+        '--circle-grid-main-color',
+        gridMain.color.circle_type === 'consumption'
+          ? 'var(--energy-grid-consumption-color)'
+          : gridMain.color.circle_type === 'production'
+          ? 'var(--energy-grid-return-color)'
+          : gridMain.color.circle_type === true
+          ? gridMain.state.fromGrid >= (gridMain.state.toGrid ?? 0)
+            ? 'var(--energy-grid-consumption-color)'
+            : 'var(--energy-grid-return-color)'
+          : 'var(--energy-grid-consumption-color)',
+      );
+
+      this.style.setProperty(
+        '--icon-grid-main-color',
+        gridMain.color.icon_type === 'consumption'
+          ? 'var(--energy-grid-consumption-color)'
+          : gridMain.color.icon_type === 'production'
+          ? 'var(--energy-grid-return-color)'
+          : gridMain.color.icon_type === true
+          ? gridMain.state.fromGrid >= (gridMain.state.toGrid ?? 0)
+            ? 'var(--energy-grid-consumption-color)'
+            : 'var(--energy-grid-return-color)'
+          : 'var(--primary-text-color)',
+      );
+
+      this.style.setProperty(
+        '--secondary-text-grid-main-color',
+        gridMain.secondary.color.type === 'consumption'
+          ? 'var(--energy-grid-consumption-color)'
+          : gridMain.secondary.color.type === 'production'
+          ? 'var(--energy-grid-return-color)'
+          : gridMain.secondary.color.type === true
+          ? gridMain.state.fromGrid >= (gridMain.state.toGrid ?? 0)
+            ? 'var(--energy-grid-consumption-color)'
+            : 'var(--energy-grid-return-color)'
+          : 'var(--primary-text-color)',
+      );
+
+      // Set intermediate CSS custom properties
+      intermediateObjs.forEach((intermediate, index) => {
+        if (intermediate.has && intermediate.color) {
+          let color = intermediate.color;
+          if (typeof color === 'object') color = this.convertColorListToHex(color);
+          this.style.setProperty(`--intermediate-${index}-color`, color);
+        }
+      });
+
+      // Read intermediate secondary states
+      intermediateObjs.forEach((intermediate, index) => {
+        if (intermediate.secondary.has) {
+          intermediate.secondary.state = this.getSecondaryState(
+            intermediate.secondary,
+            `intermediate${index}Secondary` as EntityType,
+          );
+        }
+      });
+
+      gridMain.secondary.state = this.getSecondaryState(gridMain.secondary, 'gridMainSecondary' as EntityType);
+    }
 
     // Update States Values of Individuals
     individual1.state = individual1.has ? this.getEntityStateWatthours(entities.individual1?.entity) : 0;
@@ -1108,7 +1274,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
 
     // Compute flow geometry for inline SVG paths
     const hasIndividuals = individual1.has || individual2.has;
-    const geo = computeFlowGeometry(false, hasIndividuals); // false: gridMain detection added in Plan 03
+    const geo = computeFlowGeometry(gridMain.has, hasIndividuals);
     this.style.setProperty('--row-max-width', `${geo.rowMaxWidth}px`);
     const actualRowWidth = Math.min(this._width || geo.rowMaxWidth, geo.rowMaxWidth);
     const { leftReach, rightReach, straightLineLength } = computeFlowCoords(actualRowWidth, geo.numCols);
