@@ -1233,7 +1233,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                   repeatCount="indefinite"
                                   calcMode="linear"
                                 >
-                                  <mpath xlink:href="#${this._svgId('low-carbon')}" />
+                                  <mpath href="#${this._svgId('low-carbon')}" />
                                 </animateMotion>
                             </circle>`
                                 : ''}
@@ -1269,7 +1269,8 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                           : ''}
                       </div>
                       ${battery.has && solar.has && this.showLine(solar.state.toBattery || 0)
-                        ? html`<svg width="80" height="30">
+                        ? html`<svg width="80" height="30"
+                            style="overflow:visible;pointer-events:none">
                             <path d="M40 -10 v150"
                               id="${this._svgId('battery-solar')}"
                               class="battery-solar"
@@ -1278,7 +1279,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                               ? svg`<circle r="2.4" class="battery-solar" vector-effect="non-scaling-stroke">
                                   <animateMotion dur="${newDur.solarToBattery}s"
                                     repeatCount="indefinite" calcMode="linear">
-                                    <mpath xlink:href="#${this._svgId('battery-solar')}" />
+                                    <mpath href="#${this._svgId('battery-solar')}" />
                                   </animateMotion>
                                 </circle>`
                               : ''}
@@ -1332,7 +1333,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                 keyPoints=${entities.individual2?.inverted_animation ? '0;1' : '1;0'}
                                 keyTimes="0;1"
                               >
-                                <mpath xlink:href="#${this._svgId('individual2')}" />
+                                <mpath href="#${this._svgId('individual2')}" />
                               </animateMotion>
                             </circle>`
                                 : ''}
@@ -1386,7 +1387,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                   keyTimes="0;1"
 
                                 >
-                                  <mpath xlink:href="#${this._svgId('individual1')}" />
+                                  <mpath href="#${this._svgId('individual1')}" />
                                 </animateMotion>
                               </circle>`
                                 : ''}
@@ -1471,7 +1472,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        ? svg`<circle r="1.75" class="grid" vector-effect="non-scaling-stroke">
                            <animateMotion dur="${newDur.gridToHome}s"
                              repeatCount="indefinite" calcMode="linear">
-                             <mpath xlink:href="#${this._svgId('grid')}" />
+                             <mpath href="#${this._svgId('grid')}" />
                            </animateMotion>
                          </circle>`
                        : ''}`
@@ -1485,7 +1486,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        ? svg`<circle r="1.75" class="solar" vector-effect="non-scaling-stroke">
                            <animateMotion dur="${newDur.solarToHome}s"
                              repeatCount="indefinite" calcMode="linear">
-                             <mpath xlink:href="#${this._svgId('solar')}" />
+                             <mpath href="#${this._svgId('solar')}" />
                            </animateMotion>
                          </circle>`
                        : ''}`
@@ -1499,7 +1500,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        ? svg`<circle r="1.75" class="return" vector-effect="non-scaling-stroke">
                            <animateMotion dur="${newDur.solarToGrid}s"
                              repeatCount="indefinite" calcMode="linear">
-                             <mpath xlink:href="#${this._svgId('return')}" />
+                             <mpath href="#${this._svgId('return')}" />
                            </animateMotion>
                          </circle>`
                        : ''}`
@@ -1513,7 +1514,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        ? svg`<circle r="1.75" class="battery-home" vector-effect="non-scaling-stroke">
                            <animateMotion dur="${newDur.batteryToHome}s"
                              repeatCount="indefinite" calcMode="linear">
-                             <mpath xlink:href="#${this._svgId('battery-home')}" />
+                             <mpath href="#${this._svgId('battery-home')}" />
                            </animateMotion>
                          </circle>`
                        : ''}`
@@ -1531,7 +1532,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                            <animateMotion dur="${newDur.batteryGrid}s"
                              repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"
                              calcMode="linear">
-                             <mpath xlink:href="#${this._svgId('battery-grid')}" />
+                             <mpath href="#${this._svgId('battery-grid')}" />
                            </animateMotion>
                          </circle>`
                        : ''}
@@ -1539,7 +1540,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        ? svg`<circle r="1.75" class="battery-to-grid" vector-effect="non-scaling-stroke">
                            <animateMotion dur="${newDur.batteryGrid}s"
                              repeatCount="indefinite" calcMode="linear">
-                             <mpath xlink:href="#${this._svgId('battery-grid')}" />
+                             <mpath href="#${this._svgId('battery-grid')}" />
                            </animateMotion>
                          </circle>`
                        : ''}`
@@ -1756,7 +1757,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                                   keyPoints=${entities.individual1?.inverted_animation ? '0;1' : '1;0'}
                                   keyTimes="0;1"
                                 >
-                                  <mpath xlink:href="#${this._svgId('individual1')}" />
+                                  <mpath href="#${this._svgId('individual1')}" />
                                 </animateMotion>
                               </circle>`
                                 : ''}
