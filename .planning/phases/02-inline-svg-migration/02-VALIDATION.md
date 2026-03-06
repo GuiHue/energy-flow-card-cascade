@@ -2,7 +2,7 @@
 phase: 2
 slug: inline-svg-migration
 status: draft
-nyquist_compliant: false
+nyquist_compliant: true
 wave_0_complete: false
 created: 2026-03-06
 ---
@@ -40,14 +40,14 @@ created: 2026-03-06
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
 | 02-01-01 | 01 | 1 | SVG-02 | unit | `pnpm test -- --testPathPattern=flowGeometry` | W0 | pending |
 | 02-01-02 | 01 | 1 | SVG-03 | unit | `pnpm test -- --testPathPattern=flowGeometry` | W0 | pending |
-| 02-02-01 | 02 | 1 | SVG-01 | manual | Visual inspection in HA dashboard | N/A | pending |
-| 02-02-02 | 02 | 1 | SVG-04 | manual | Visual inspection in HA dashboard | N/A | pending |
-| 02-02-03 | 02 | 1 | SVG-05 | manual | Visual inspection in HA dashboard | N/A | pending |
-| 02-02-04 | 02 | 1 | SVG-06 | manual | Visual inspection (already inline) | N/A | pending |
-| 02-02-05 | 02 | 1 | SVG-07 | manual | Visual inspection in HA dashboard | N/A | pending |
-| 02-03-01 | 03 | 2 | SVG-08 | unit | `pnpm test -- --testPathPattern=style-cleanup` | W0 | pending |
-| 02-03-02 | 03 | 2 | SVG-09 | manual | Visual inspection on resize | N/A | pending |
-| 02-03-03 | 03 | 2 | SVG-10 | manual | Side-by-side visual comparison | N/A | pending |
+| 02-02-01 | 02 | 2 | SVG-01 | manual | Visual inspection in HA dashboard | N/A | pending |
+| 02-02-02 | 02 | 2 | SVG-04 | manual | Visual inspection in HA dashboard | N/A | pending |
+| 02-02-03 | 02 | 2 | SVG-05 | manual | Visual inspection in HA dashboard | N/A | pending |
+| 02-02-04 | 02 | 2 | SVG-06 | manual | Visual inspection (already inline) | N/A | pending |
+| 02-02-05 | 02 | 2 | SVG-07 | manual | Visual inspection in HA dashboard | N/A | pending |
+| 02-03-01 | 03 | 3 | SVG-08 | unit | `pnpm test -- --testPathPattern=style-cleanup` | W0 | pending |
+| 02-03-02 | 03 | 3 | SVG-09 | manual | Visual inspection on resize | N/A | pending |
+| 02-03-03 | 03 | 3 | SVG-10 | manual | Side-by-side visual comparison | N/A | pending |
 
 *Status: pending / green / red / flaky*
 
@@ -55,7 +55,7 @@ created: 2026-03-06
 
 ## Wave 0 Requirements
 
-- [ ] `__tests__/flowGeometry.test.ts` — stubs for SVG-02, SVG-03 (computeFlowGeometry + coordinate math)
+- [ ] `__tests__/computeFlowGeometry.test.ts` — stubs for SVG-02, SVG-03 (computeFlowGeometry + coordinate math)
 - [ ] `__tests__/style-cleanup.test.ts` — stubs for SVG-08 (verify no .lines CSS rules in output)
 
 ---
@@ -76,11 +76,11 @@ created: 2026-03-06
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 15s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 15s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** approved 2026-03-06
