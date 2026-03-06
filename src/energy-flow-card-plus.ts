@@ -2039,6 +2039,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
           ${battery.has || (individual1.has && individual2.has) || (gridMain.has && intermediateObjs[0]?.has)
             ? html`<div class="row">
                 ${gridMain.has ? html`
+                  <div class="spacer"></div>
                   ${intermediateObjs[0]?.has ? html`
                     <div class="circle-container intermediate intermediate-0">
                       <div class="circle intermediate-0"
