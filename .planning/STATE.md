@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 01-02-PLAN.md (Phase 1 fully complete)
-last_updated: "2026-03-06T09:46:24.001Z"
-last_activity: 2026-03-06 — Completed plan 01-02 SVG ID scoping
+status: in-progress
+stopped_at: Completed 02-01-PLAN.md
+last_updated: "2026-03-06T10:08:15Z"
+last_activity: 2026-03-06 — Completed plan 02-01 computeFlowGeometry utility
 progress:
   total_phases: 4
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
-  percent: 25
+  total_plans: 5
+  completed_plans: 3
+  percent: 60
 ---
 
 # Project State
@@ -21,29 +21,30 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-05)
 
 **Core value:** Users with MK8 metering setups can visualize their energy flows accurately, with intermediate consumers shown between the two grid meters and proper flow lines connecting all nodes.
-**Current focus:** Phase 1 complete. Ready for Phase 2: SVG Rewrite
+**Current focus:** Phase 2: Inline SVG Migration — geometry utilities complete, proceeding to SVG path migration
 
 ## Current Position
 
-Phase: 1 of 4 (Prep and Type Cleanup) -- COMPLETE
-Plan: 2 of 2 in current phase (all done)
-Status: Phase 1 complete
-Last activity: 2026-03-06 — Completed plan 01-02 SVG ID scoping
+Phase: 2 of 4 (Inline SVG Migration)
+Plan: 1 of 3 in current phase (complete)
+Status: Plan 02-01 complete, ready for 02-02
+Last activity: 2026-03-06 — Completed plan 02-01 computeFlowGeometry utility
 
-Progress: [██░░░░░░░░] 25%
+Progress: [██████░░░░] 60%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
+- Total plans completed: 3
 - Average duration: 2 min
-- Total execution time: 0.07 hours
+- Total execution time: 0.10 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-prep-and-type-cleanup | 2/2 | 4 min | 2 min |
+| 02-inline-svg-migration | 1/3 | 2 min | 2 min |
 
 **Recent Trend:**
 - Last 5 plans: -
@@ -64,6 +65,8 @@ Recent decisions affecting current work:
 - [01-01]: Config migration mutates incoming config in-place before validation, matching existing setConfig pattern
 - [01-02]: Used Math.random UID for SVG ID scoping -- lightweight, no crypto dependency needed
 - [01-02]: Only scoped 9 SVG path IDs referenced by mpath xlink:href; other IDs rely on Shadow DOM
+- [02-01]: Corrected plan's example arithmetic: 3-col gap is 60px not 30px per the authoritative formula
+- [02-01]: Did not add to barrel export (src/utils/index.ts) per plan instruction -- direct imports preferred
 
 ### Pending Todos
 
@@ -76,6 +79,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T09:42:42Z
-Stopped at: Completed 01-02-PLAN.md (Phase 1 fully complete)
-Resume file: .planning/phases/01-prep-and-type-cleanup/01-02-SUMMARY.md
+Last session: 2026-03-06T10:06:18Z
+Stopped at: Completed 02-01-PLAN.md
+Resume file: .planning/phases/02-inline-svg-migration/02-01-SUMMARY.md

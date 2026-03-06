@@ -15,8 +15,8 @@
 ### SVG Flow System
 
 - [ ] **SVG-01**: Replace overlay SVG flow lines (.lines divs with viewBox 0 0 100 100) with inline SVGs in spacer divs using pixel coordinates
-- [ ] **SVG-02**: Create `computeFlowGeometry()` utility that calculates column count, max-width, and column indices based on configured entities
-- [ ] **SVG-03**: Compute dynamic SVG coordinates (leftReach, rightReach, straightLineLength) from measured card width and column count
+- [x] **SVG-02**: Create `computeFlowGeometry()` utility that calculates column count, max-width, and column indices based on configured entities
+- [x] **SVG-03**: Compute dynamic SVG coordinates (leftReach, rightReach, straightLineLength) from measured card width and column count
 - [ ] **SVG-04**: Render curved SVG paths for diagonal flows (solar->home, solar->grid, battery->home, battery->grid) using arc commands
 - [ ] **SVG-05**: Render straight horizontal SVG paths for direct flows (grid->home, gridMain->gridHouse)
 - [ ] **SVG-06**: Render vertical SVG flow lines inline in solar component (below circle) and battery component (above circle)
@@ -85,8 +85,8 @@
 | PREP-03 | Phase 1 | Complete |
 | PREP-04 | Phase 1 | Complete |
 | SVG-01 | Phase 2 | Pending |
-| SVG-02 | Phase 2 | Pending |
-| SVG-03 | Phase 2 | Pending |
+| SVG-02 | Phase 2 | Complete |
+| SVG-03 | Phase 2 | Complete |
 | SVG-04 | Phase 2 | Pending |
 | SVG-05 | Phase 2 | Pending |
 | SVG-06 | Phase 2 | Pending |
