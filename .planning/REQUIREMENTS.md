@@ -27,9 +27,9 @@
 
 ### MK8 Entities
 
-- [ ] **MK8-01**: Add gridMain entity type representing the utility meter (Z1) with circle, icon, state display
-- [ ] **MK8-02**: Add gridHouse entity type representing the house meter (Z2) — repurpose existing grid entity
-- [ ] **MK8-03**: Add intermediate entity array (max 2) in config with entity, name, icon, color options
+- [x] **MK8-01**: Add gridMain entity type representing the utility meter (Z1) with circle, icon, state display
+- [x] **MK8-02**: Add gridHouse entity type representing the house meter (Z2) — repurpose existing grid entity
+- [x] **MK8-03**: Add intermediate entity array (max 2) in config with entity, name, icon, color options
 - [ ] **MK8-04**: Render intermediate consumer circles in top slot (index 1) and bottom slot (index 0) between grid meters
 - [ ] **MK8-05**: Render flow lines from gridHouse to each intermediate consumer (curved paths)
 - [ ] **MK8-06**: Render flow lines from gridMain to each intermediate consumer (curved paths)
@@ -94,9 +94,9 @@
 | SVG-08 | Phase 2 | Complete |
 | SVG-09 | Phase 2 | Complete |
 | SVG-10 | Phase 2 | Complete |
-| MK8-01 | Phase 3 | Pending |
-| MK8-02 | Phase 3 | Pending |
-| MK8-03 | Phase 3 | Pending |
+| MK8-01 | Phase 3 | Complete |
+| MK8-02 | Phase 3 | Complete |
+| MK8-03 | Phase 3 | Complete |
 | MK8-04 | Phase 3 | Pending |
 | MK8-05 | Phase 3 | Pending |
 | MK8-06 | Phase 3 | Pending |
