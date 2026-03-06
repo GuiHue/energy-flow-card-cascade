@@ -280,7 +280,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     if (value === null) return '0';
     if (Number.isNaN(+value)) return value.toString();
     const valueInNumber = Number(value);
-    const isMwh = unit === undefined && valueInNumber * 1000 >= this._config!.kwh_mwh_threshold!;
+    const isMwh = unit === undefined && valueInNumber / 1000 >= this._config!.kwh_mwh_threshold!;
     const isKWh = unit === undefined && valueInNumber >= this._config!.wh_kwh_threshold!;
     const v = formatNumber(
       isMwh
@@ -1478,7 +1478,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        : ''}`
                   : ''}
                 ${solar.has && this.showLine(solar.state.toHome || 0)
-                  ? svg`<path d="M45 -80 V-5 A40,40 0 0,0 85 35 H${rightReach}"
+                  ? svg`<path d="M47 -80 V-5 A40,40 0 0,0 87 35 H${rightReach}"
                           id="${this._svgId('solar')}"
                           class="solar"
                           vector-effect="non-scaling-stroke" />
@@ -1492,7 +1492,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        : ''}`
                   : ''}
                 ${grid.hasReturnToGrid && solar.has && this.showLine(solar.state.toGrid ?? 0)
-                  ? svg`<path d="M35 -80 V-5 A40,40 0 0,1 -5 35 H${leftReach - 20}"
+                  ? svg`<path d="M37 -80 V-5 A40,40 0 0,1 -3 35 H${leftReach - 20}"
                           id="${this._svgId('return')}"
                           class="return"
                           vector-effect="non-scaling-stroke" />
@@ -1506,7 +1506,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        : ''}`
                   : ''}
                 ${battery.has && this.showLine(battery.state.toHome)
-                  ? svg`<path d="M45 160 V85 A40,40 0 0,1 85 45 H${rightReach}"
+                  ? svg`<path d="M47 160 V85 A40,40 0 0,1 87 45 H${rightReach}"
                           id="${this._svgId('battery-home')}"
                           class="battery-home"
                           vector-effect="non-scaling-stroke" />
@@ -1520,7 +1520,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                        : ''}`
                   : ''}
                 ${grid.has && battery.has && this.showLine(Math.max(grid.state.toBattery || 0, battery.state.toGrid || 0))
-                  ? svg`<path d="M35 160 V85 A40,40 0 0,0 -5 45 H${leftReach - 20}"
+                  ? svg`<path d="M37 160 V85 A40,40 0 0,0 -3 45 H${leftReach - 20}"
                           id="${this._svgId('battery-grid')}"
                           class=${classMap({
                             'battery-from-grid': Boolean(grid.state.toBattery),
