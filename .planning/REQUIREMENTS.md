@@ -21,9 +21,9 @@
 - [x] **SVG-05**: Render straight horizontal SVG paths for direct flows (grid->home, gridMain->gridHouse)
 - [x] **SVG-06**: Render vertical SVG flow lines inline in solar component (below circle) and battery component (above circle)
 - [x] **SVG-07**: Animated dots on all flow lines using animateMotion with mpath
-- [ ] **SVG-08**: Remove all .lines overlay CSS rules and related CSS variables
-- [ ] **SVG-09**: Add flex-shrink: 0 to circle-containers and spacers, dynamic --row-max-width CSS property
-- [ ] **SVG-10**: Existing single-grid configs render identically after SVG migration (backward compatibility gate)
+- [x] **SVG-08**: Remove all .lines overlay CSS rules and related CSS variables
+- [x] **SVG-09**: Add flex-shrink: 0 to circle-containers and spacers, dynamic --row-max-width CSS property
+- [x] **SVG-10**: Existing single-grid configs render identically after SVG migration (backward compatibility gate)
 
 ### MK8 Entities
 
@@ -91,9 +91,9 @@
 | SVG-05 | Phase 2 | Complete |
 | SVG-06 | Phase 2 | Complete |
 | SVG-07 | Phase 2 | Complete |
-| SVG-08 | Phase 2 | Pending |
-| SVG-09 | Phase 2 | Pending |
-| SVG-10 | Phase 2 | Pending |
+| SVG-08 | Phase 2 | Complete |
+| SVG-09 | Phase 2 | Complete |
+| SVG-10 | Phase 2 | Complete |
 | MK8-01 | Phase 3 | Pending |
 | MK8-02 | Phase 3 | Pending |
 | MK8-03 | Phase 3 | Pending |

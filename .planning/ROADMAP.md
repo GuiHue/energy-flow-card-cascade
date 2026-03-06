@@ -13,7 +13,7 @@ This roadmap delivers MK8 dual-meter support through four phases: cleaning up te
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Prep and Type Cleanup** - Fix tech debt (duplicate types, typos, SVG ID collisions) before the risky SVG migration (completed 2026-03-06)
-- [ ] **Phase 2: Inline SVG Migration** - Replace overlay SVG flow lines with inline pixel-coordinate SVGs and adaptive column layout
+- [x] **Phase 2: Inline SVG Migration** - Replace overlay SVG flow lines with inline pixel-coordinate SVGs and adaptive column layout (completed 2026-03-06)
 - [ ] **Phase 3: MK8 Entity Rendering** - Add gridMain/gridHouse split, intermediate consumers, all MK8 flow lines and energy calculations
 - [ ] **Phase 4: Visual Editor and Localization** - Build editor pages for grid_main, grid_house, intermediates with drag-and-drop, plus all 15 language files
 
@@ -91,7 +91,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Prep and Type Cleanup | 2/2 | Complete   | 2026-03-06 |
-| 2. Inline SVG Migration | 2/3 | In progress | - |
+| 2. Inline SVG Migration | 3/3 | Complete   | 2026-03-06 |
 | 3. MK8 Entity Rendering | 0/3 | Not started | - |
 | 4. Visual Editor and Localization | 0/2 | Not started | - |
 
