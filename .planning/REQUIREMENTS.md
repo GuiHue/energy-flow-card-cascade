@@ -30,14 +30,14 @@
 - [x] **MK8-01**: Add gridMain entity type representing the utility meter (Z1) with circle, icon, state display
 - [x] **MK8-02**: Add gridHouse entity type representing the house meter (Z2) — repurpose existing grid entity
 - [x] **MK8-03**: Add intermediate entity array (max 2) in config with entity, name, icon, color options
-- [ ] **MK8-04**: Render intermediate consumer circles in top slot (index 1) and bottom slot (index 0) between grid meters
+- [x] **MK8-04**: Render intermediate consumer circles in top slot (index 1) and bottom slot (index 0) between grid meters
 - [ ] **MK8-05**: Render flow lines from gridHouse to each intermediate consumer (curved paths)
 - [ ] **MK8-06**: Render flow lines from gridMain to each intermediate consumer (curved paths)
 - [ ] **MK8-07**: Render horizontal flow line from gridMain to gridHouse
 - [x] **MK8-08**: Add energy calculation logic for intermediate consumer flows
-- [ ] **MK8-09**: Support secondary info display on intermediate circles (entity, unit, decimals)
+- [x] **MK8-09**: Support secondary info display on intermediate circles (entity, unit, decimals)
 - [x] **MK8-10**: Support per-flow entity overrides for intermediate flow lines (flowFromGridHouse, flowFromGridMain)
-- [ ] **MK8-11**: Support tap actions (tap, hold, double-tap) on intermediate entities
+- [x] **MK8-11**: Support tap actions (tap, hold, double-tap) on intermediate entities
 - [x] **MK8-12**: When gridMain is not configured, card renders with single grid (backward compat)
 
 ### Editor
@@ -97,14 +97,14 @@
 | MK8-01 | Phase 3 | Complete |
 | MK8-02 | Phase 3 | Complete |
 | MK8-03 | Phase 3 | Complete |
-| MK8-04 | Phase 3 | Pending |
+| MK8-04 | Phase 3 | Complete |
 | MK8-05 | Phase 3 | Pending |
 | MK8-06 | Phase 3 | Pending |
 | MK8-07 | Phase 3 | Pending |
 | MK8-08 | Phase 3 | Complete |
-| MK8-09 | Phase 3 | Pending |
+| MK8-09 | Phase 3 | Complete |
 | MK8-10 | Phase 3 | Complete |
-| MK8-11 | Phase 3 | Pending |
+| MK8-11 | Phase 3 | Complete |
 | MK8-12 | Phase 3 | Complete |
 | EDIT-01 | Phase 4 | Pending |
 | EDIT-02 | Phase 4 | Pending |

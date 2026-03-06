@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-03-06T21:24:49.781Z"
-last_activity: 2026-03-06 — Completed plan 02-03 style cleanup and visual verification
+status: in_progress
+stopped_at: Completed 03-03-PLAN.md
+last_updated: "2026-03-06T22:03:00.000Z"
+last_activity: 2026-03-06 — Completed plan 03-03 MK8 core rendering (gridMain, intermediates, energy calc wiring)
 progress:
   total_phases: 4
   completed_phases: 2
@@ -25,10 +25,10 @@ See: .planning/PROJECT.md (updated 2026-03-05)
 
 ## Current Position
 
-Phase: 2 of 4 (Inline SVG Migration) -- COMPLETE
-Plan: 3 of 3 in current phase (complete)
-Status: Phase 02 complete, ready for Phase 03
-Last activity: 2026-03-06 — Completed plan 02-03 style cleanup and visual verification
+Phase: 3 of 4 (MK8 Entity Rendering) -- in progress
+Plan: 3 of 3 in current phase (just completed, Phase 03 complete)
+Status: Phase 03 complete, ready for Phase 04
+Last activity: 2026-03-06 — Completed plan 03-03 MK8 core rendering (gridMain, intermediates, energy calc wiring)
 
 Progress: [██████████] 100%
 
@@ -51,6 +51,7 @@ Progress: [██████████] 100%
 - Trend: -
 
 *Updated after each plan completion*
+| Phase 03-mk8-entity-rendering P03 | 9 | 3 tasks | 1 files |
 | Phase 03-mk8-entity-rendering P02 | 2 | 2 tasks | 4 files |
 | Phase 03-mk8-entity-rendering P01 | 3 | 2 tasks | 5 files |
 
@@ -76,6 +77,10 @@ Recent decisions affecting current work:
 - [Phase 03-mk8-entity-rendering]: computeFlowGeometry signature changed to (hasGridMain, hasIndividuals); call site bridges with false until Plan 03
 - [Phase 03-mk8-entity-rendering]: MK8 intermediate default calculation assigns gridMain-gridHouse delta to flowFromGridMain, 0 to flowFromGridHouse
 - [Phase 03-mk8-entity-rendering]: EnergyOutputs uses null (not 0) for entity-not-configured signals, matching existing card state pattern
+- [Phase 03-03]: batteryToGrid/batteryToHome use ?? 0 coalescing when applied to battery.state (typed as number not number|null)
+- [Phase 03-03]: newDur typed as Record<string,number> to allow dynamic MK8 intermediate animation duration entries
+- [Phase 03-03]: intermediate secondary object includes displayZero/decimals/displayZeroTolerance for Individual type cast compatibility in individualSecondarySpan
+- [Phase 03-03]: Grid icon updated in two places -- initial construction guard AND post-power-outage check -- both pass gridMain.has to computeFieldIcon default arg
 
 ### Pending Todos
 
@@ -88,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T21:24:49.779Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-03-06T22:03:00.000Z
+Stopped at: Completed 03-03-PLAN.md
 Resume file: None
