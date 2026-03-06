@@ -934,52 +934,47 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       if (entities.battery.display_zero_tolerance >= battery.state.fromBattery) battery.state.fromBattery = 0;
     }
 
-    // Update State Values of Solar going to Home
-    if (solar.has) {
-      solar.state.toHome = (solar.state.total ?? 0) - (grid.state.toGrid ?? 0) - (battery.state.toBattery ?? 0);
-    }
+    // Compute all derived energy flow values via pure function (replaces inline calculation chain)
+    const energyOutputs = computeEnergyFlows({
+      hasSolar: solar.has,
+      hasBattery: battery.has,
+      gridConsumption: grid.state.fromGrid,
+      gridProduction: grid.state.toGrid ?? 0,
+      solarTotal: solar.state.total ?? 0,
+      batteryIn: battery.state.toBattery,
+      batteryOut: battery.state.fromBattery,
+      individual1: individual1.state ?? 0,
+      individual2: individual2.state ?? 0,
+      gridMainConsumption: gridMain.has ? gridMain.state.fromGrid : undefined,
+      gridMainProduction: gridMain.has ? (gridMain.state.toGrid ?? undefined) : undefined,
+      intermediates: gridMain.has
+        ? intermediateObjs.filter(i => i.has).map(i => ({
+            consumption: this.getEntityStateWatthours(i.entity),
+            flowFromGridHouse: i.flowFromGridHouse ? this.getEntityStateWatthours(i.flowFromGridHouse) : undefined,
+            flowFromGridMain: i.flowFromGridMain ? this.getEntityStateWatthours(i.flowFromGridMain) : undefined,
+          }))
+        : undefined,
+    });
 
-    // Update State Values of Battery to Grid and Grid to Battery
-    if (solar.state.toHome !== null && solar.state.toHome < 0) {
-      // What we returned to the grid and what went in to the battery is more
-      // than produced, so we have used grid energy to fill the battery or
-      // returned battery energy to the grid
-      if (battery.has) {
-        grid.state.toBattery = Math.abs(solar.state.toHome);
-        if (grid.state.toBattery > grid.state.fromGrid) {
-          battery.state.toGrid = Math.min(grid.state.toBattery - grid.state.fromGrid, 0);
-          grid.state.toBattery = grid.state.fromGrid;
+    // Apply outputs back to state objects
+    solar.state.toHome = energyOutputs.solarToHome;
+    solar.state.toGrid = energyOutputs.solarToGrid;
+    solar.state.toBattery = energyOutputs.solarToBattery;
+    grid.state.toBattery = energyOutputs.gridToBattery;
+    grid.state.toHome = energyOutputs.totalHomeConsumption;
+    battery.state.toGrid = energyOutputs.batteryToGrid ?? 0;
+    battery.state.toHome = energyOutputs.batteryToHome ?? 0;
+
+    // Set intermediate state values from energy outputs
+    if (energyOutputs.intermediates) {
+      energyOutputs.intermediates.forEach((out, i) => {
+        if (intermediateObjs[i]) {
+          // Use the intermediate's own entity value as the display state
+          intermediateObjs[i].state = intermediateObjs[i].has
+            ? this.getEntityStateWatthours(intermediateObjs[i].entity)
+            : null;
         }
-      }
-      solar.state.toHome = 0;
-    }
-
-    // Update State Values of Solar to Battery and Battery to Grid
-    if (solar.has && battery.has) {
-      if (!battery.state.toGrid) {
-        battery.state.toGrid = Math.max(
-          0,
-          (grid.state.toGrid || 0) - (solar.state.total || 0) - (battery.state.toBattery || 0) - (grid.state.toBattery || 0),
-        );
-      }
-      solar.state.toBattery = battery.state.toBattery! - (grid.state.toBattery || 0);
-    } else if (!solar.has && battery.has) {
-      // In the absence of solar production, the battery is the only energy producer
-      // besides the grid, so whatever was given to the grid must come from
-      // the battery
-      battery.state.toGrid = grid.state.toGrid ?? 0;
-
-      // In the absence of solar production, what was consumed by the battery
-      // must come from the grid, since there are no other energy producers.
-      grid.state.toBattery = (battery.state.toBattery ?? 0);
-    }
-
-    // Update State Values of Solar to Grid
-    if (solar.has && grid.state.toGrid) solar.state.toGrid = grid.state.toGrid - (battery.state.toGrid ?? 0);
-
-    // Update State Values of Battery to Home
-    if (battery.has) {
-      battery.state.toHome = (battery.state.fromBattery ?? 0) - (battery.state.toGrid ?? 0);
+      });
     }
 
     // Update and Set Color of Battery Consumption
@@ -1039,8 +1034,8 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     // Calculate Sum of Both Individual Devices's State Values
     const totalIndividualConsumption = coerceNumber(individual1.state, 0) + coerceNumber(individual2.state, 0);
 
-    // Calculate Sum of All Sources to get Total Home Consumption
-    const totalHomeConsumption = Math.max(grid.state.fromGrid - (grid.state.toBattery ?? 0) + (solar.state.toHome ?? 0) + (battery.state.toHome ?? 0), 0);
+    // Total home consumption comes from the pure function (which already applied Math.max with 0)
+    const totalHomeConsumption = energyOutputs.totalHomeConsumption;
 
     // Calculate Circumference of Semi-Circles
     let homeBatteryCircumference = 0;
@@ -1079,7 +1074,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     }
     if (entities.battery?.icon !== undefined) batteryIcon = entities.battery?.icon;
 
-    const newDur = {
+    const newDur: Record<string, number> = {
       batteryGrid: this.circleRate(grid.state.toBattery ?? battery.state.toGrid ?? 0, totalLines),
       batteryToHome: this.circleRate(battery.state.toHome ?? 0, totalLines),
       gridToHome: this.circleRate(grid.state.fromGrid, totalLines),
@@ -1090,6 +1085,17 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       individual2: this.circleRate(individual2.state ?? 0, totalIndividualConsumption),
       nonFossil: this.circleRate(nonFossilFuelenergy ?? 0, totalLines),
     };
+
+    // MK8: Add intermediate and gridMain flow animation durations
+    if (gridMain.has) {
+      intermediateObjs.forEach((intermediate, index) => {
+        if (intermediate.has && intermediate.state) {
+          newDur[`intermediateFromHouse${index}`] = this.circleRate(intermediate.state, entities.intermediates?.[index]?.calculate_flow_rate as any);
+          newDur[`intermediateFromMain${index}`] = this.circleRate(intermediate.state, entities.intermediates?.[index]?.calculate_flow_rate as any);
+        }
+      });
+      newDur.gridMainToHouse = this.circleRate(gridMain.state.fromGrid, undefined as any);
+    }
 
     ['batteryGrid', 'batteryToHome', 'gridToHome', 'solar.state.toBattery', 'solar.state.toGrid', 'solarToHome'].forEach(flowName => {
       const flowSVGElement = this[`${flowName}Flow`] as SVGSVGElement;
