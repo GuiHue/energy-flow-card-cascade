@@ -49,7 +49,7 @@ Plans:
 Plans:
 - [x] 02-01-PLAN.md — TDD: computeFlowGeometry utility for column count, max-width, and dynamic SVG coordinates
 - [x] 02-02-PLAN.md — Replace overlay .lines SVG divs with inline SVGs in spacer div using pixel coordinates
-- [ ] 02-03-PLAN.md — Remove .lines CSS, add flex-shrink/dynamic max-width, visual backward compat verification
+- [x] 02-03-PLAN.md — Remove .lines CSS, add flex-shrink/dynamic max-width, visual backward compat verification
 
 ### Phase 3: MK8 Entity Rendering
 **Goal**: Users with MK8 metering setups can configure gridMain + gridHouse + up to 2 intermediate consumers and see all energy flows visualized with correct values
@@ -61,12 +61,14 @@ Plans:
   3. Energy values for intermediate consumers are calculated correctly (gridMain = gridHouse + intermediates) and displayed with proper units
   4. User can tap/hold/double-tap intermediate circles to trigger configured actions (e.g., navigate to device page)
   5. A config without gridMain renders the card identically to the existing single-grid layout (no regressions)
-**Plans**: TBD
+**Plans**: 5 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
-- [ ] 03-03: TBD
+- [ ] 03-01-PLAN.md — TDD: Extract energy calculations into pure function + expand computeFlowGeometry for MK8 columns
+- [ ] 03-02-PLAN.md — Define MK8 types (IntermediateDeviceType, gridMain config), schema validation, CSS custom properties
+- [ ] 03-03-PLAN.md — Wire gridMain/gridHouse state objects, intermediate rendering, energy calc integration, MK8 column layout
+- [ ] 03-04-PLAN.md — Add MK8 flow line SVGs (gridMain-to-gridHouse horizontal, intermediate curved lines)
+- [ ] 03-05-PLAN.md — Full test suite, build verification, and visual backward compat checkpoint
 
 ### Phase 4: Visual Editor and Localization
 **Goal**: Users can configure all MK8 entities through the visual editor without writing YAML, with all labels localized
@@ -86,13 +88,13 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Prep and Type Cleanup | 2/2 | Complete   | 2026-03-06 |
 | 2. Inline SVG Migration | 3/3 | Complete   | 2026-03-06 |
-| 3. MK8 Entity Rendering | 0/3 | Not started | - |
+| 3. MK8 Entity Rendering | 0/5 | Not started | - |
 | 4. Visual Editor and Localization | 0/2 | Not started | - |
 
 ---
