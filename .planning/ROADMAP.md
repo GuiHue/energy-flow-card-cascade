@@ -47,8 +47,8 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — TDD: computeFlowGeometry utility for column count, max-width, and dynamic SVG coordinates
-- [ ] 02-02-PLAN.md — Replace overlay .lines SVG divs with inline SVGs in spacer div using pixel coordinates
+- [x] 02-01-PLAN.md — TDD: computeFlowGeometry utility for column count, max-width, and dynamic SVG coordinates
+- [x] 02-02-PLAN.md — Replace overlay .lines SVG divs with inline SVGs in spacer div using pixel coordinates
 - [ ] 02-03-PLAN.md — Remove .lines CSS, add flex-shrink/dynamic max-width, visual backward compat verification
 
 ### Phase 3: MK8 Entity Rendering
@@ -91,7 +91,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Prep and Type Cleanup | 2/2 | Complete   | 2026-03-06 |
-| 2. Inline SVG Migration | 0/3 | Not started | - |
+| 2. Inline SVG Migration | 2/3 | In progress | - |
 | 3. MK8 Entity Rendering | 0/3 | Not started | - |
 | 4. Visual Editor and Localization | 0/2 | Not started | - |
 

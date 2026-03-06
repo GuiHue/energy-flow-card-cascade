@@ -14,13 +14,13 @@
 
 ### SVG Flow System
 
-- [ ] **SVG-01**: Replace overlay SVG flow lines (.lines divs with viewBox 0 0 100 100) with inline SVGs in spacer divs using pixel coordinates
+- [x] **SVG-01**: Replace overlay SVG flow lines (.lines divs with viewBox 0 0 100 100) with inline SVGs in spacer divs using pixel coordinates
 - [x] **SVG-02**: Create `computeFlowGeometry()` utility that calculates column count, max-width, and column indices based on configured entities
 - [x] **SVG-03**: Compute dynamic SVG coordinates (leftReach, rightReach, straightLineLength) from measured card width and column count
-- [ ] **SVG-04**: Render curved SVG paths for diagonal flows (solar->home, solar->grid, battery->home, battery->grid) using arc commands
-- [ ] **SVG-05**: Render straight horizontal SVG paths for direct flows (grid->home, gridMain->gridHouse)
-- [ ] **SVG-06**: Render vertical SVG flow lines inline in solar component (below circle) and battery component (above circle)
-- [ ] **SVG-07**: Animated dots on all flow lines using animateMotion with mpath
+- [x] **SVG-04**: Render curved SVG paths for diagonal flows (solar->home, solar->grid, battery->home, battery->grid) using arc commands
+- [x] **SVG-05**: Render straight horizontal SVG paths for direct flows (grid->home, gridMain->gridHouse)
+- [x] **SVG-06**: Render vertical SVG flow lines inline in solar component (below circle) and battery component (above circle)
+- [x] **SVG-07**: Animated dots on all flow lines using animateMotion with mpath
 - [ ] **SVG-08**: Remove all .lines overlay CSS rules and related CSS variables
 - [ ] **SVG-09**: Add flex-shrink: 0 to circle-containers and spacers, dynamic --row-max-width CSS property
 - [ ] **SVG-10**: Existing single-grid configs render identically after SVG migration (backward compatibility gate)
@@ -84,13 +84,13 @@
 | PREP-02 | Phase 1 | Complete |
 | PREP-03 | Phase 1 | Complete |
 | PREP-04 | Phase 1 | Complete |
-| SVG-01 | Phase 2 | Pending |
+| SVG-01 | Phase 2 | Complete |
 | SVG-02 | Phase 2 | Complete |
 | SVG-03 | Phase 2 | Complete |
-| SVG-04 | Phase 2 | Pending |
-| SVG-05 | Phase 2 | Pending |
-| SVG-06 | Phase 2 | Pending |
-| SVG-07 | Phase 2 | Pending |
+| SVG-04 | Phase 2 | Complete |
+| SVG-05 | Phase 2 | Complete |
+| SVG-06 | Phase 2 | Complete |
+| SVG-07 | Phase 2 | Complete |
 | SVG-08 | Phase 2 | Pending |
 | SVG-09 | Phase 2 | Pending |
 | SVG-10 | Phase 2 | Pending |
