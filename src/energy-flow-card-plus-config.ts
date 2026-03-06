@@ -1,5 +1,5 @@
 import { LovelaceCardConfig } from 'custom-card-helpers';
-import { ComboEntity, IndividualDeviceType, SecondaryInfoType, baseConfigEntity, baseEntity, gridPowerOutage } from './types';
+import { ComboEntity, IndividualDeviceType, IntermediateDeviceType, SecondaryInfoType, baseConfigEntity, baseEntity, gridPowerOutage } from './types';
 
 interface mainConfigOptions {
   dashboard_link?: string;
@@ -77,6 +77,17 @@ export interface EntitiesConfig {
   };
   individual1?: IndividualDeviceType;
   individual2?: IndividualDeviceType;
+  grid_main?: baseConfigEntity & {
+    entity?: {
+      consumption?: baseEntity;
+      production?: baseEntity;
+    };
+    power_outage?: gridPowerOutage;
+    secondary_info?: SecondaryInfoType;
+    color_circle?: boolean | 'production' | 'consumption';
+    color?: ComboEntity;
+  };
+  intermediates?: IntermediateDeviceType[];
 }
 export interface EnergyFlowCardPlusConfig extends LovelaceCardConfig, mainConfigOptions {
   entities: EntitiesConfig;

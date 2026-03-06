@@ -203,10 +203,21 @@ export type IndividualDeviceType = {
   show_direction?: boolean;
 };
 
+export type IntermediateDeviceType = IndividualDeviceType & {
+  flowFromGridHouse?: string; // entity ID for override sensor
+  flowFromGridMain?: string; // entity ID for override sensor
+};
+
 export type EntityType =
   | 'battery'
   | 'grid'
   | 'solar'
+  | 'gridMain'
+  | 'gridMainSecondary'
+  | 'intermediate0'
+  | 'intermediate0Secondary'
+  | 'intermediate1'
+  | 'intermediate1Secondary'
   | 'individual1'
   | 'individual1Secondary'
   | 'individual2'
