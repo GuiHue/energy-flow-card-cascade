@@ -31,8 +31,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Consolidate duplicate types, fix CSS variable typo, fix config field typo with migration
-- [ ] 01-02-PLAN.md — Scope SVG element IDs per card instance to prevent multi-card animation collisions
+- [x] 01-01-PLAN.md — Consolidate duplicate types, fix CSS variable typo, fix config field typo with migration
+- [x] 01-02-PLAN.md — Scope SVG element IDs per card instance to prevent multi-card animation collisions
 
 ### Phase 2: Inline SVG Migration
 **Goal**: All existing flow lines render via inline SVGs with pixel coordinates in spacer divs, the overlay system is fully removed, and existing single-grid configs look identical
@@ -44,12 +44,12 @@ Plans:
   3. No `.lines` overlay divs or related CSS rules remain in the codebase
   4. Multiple cards on one dashboard each display their own independent flow animations without cross-card interference
   5. Curved paths (solar-to-home, solar-to-grid, battery-to-home, battery-to-grid) and straight paths (grid-to-home) all render correctly
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
-- [ ] 02-03: TBD
+- [ ] 02-01-PLAN.md — TDD: computeFlowGeometry utility for column count, max-width, and dynamic SVG coordinates
+- [ ] 02-02-PLAN.md — Replace overlay .lines SVG divs with inline SVGs in spacer div using pixel coordinates
+- [ ] 02-03-PLAN.md — Remove .lines CSS, add flex-shrink/dynamic max-width, visual backward compat verification
 
 ### Phase 3: MK8 Entity Rendering
 **Goal**: Users with MK8 metering setups can configure gridMain + gridHouse + up to 2 intermediate consumers and see all energy flows visualized with correct values
@@ -97,4 +97,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 ---
 *Roadmap created: 2026-03-05*
-*Last updated: 2026-03-05*
+*Last updated: 2026-03-06*
