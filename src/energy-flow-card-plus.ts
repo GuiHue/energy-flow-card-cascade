@@ -1716,7 +1716,23 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                 <span class="label">${gridMain.name}</span>
               </div>
               <div class="spacer" style="position:relative">
-                <!-- MK8 flow lines (gridMain to gridHouse) inserted by Plan 04 -->
+                ${gridMain.has && this.showLine(gridMain.state.fromGrid)
+                  ? html`<svg width="80" height="80"
+                      style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                      <path d="M${leftReach} 40 h${straightLineLength}"
+                        id="${this._svgId('grid-main-to-house')}"
+                        class="grid-main"
+                        vector-effect="non-scaling-stroke" />
+                      ${gridMain.state.fromGrid
+                        ? svg`<circle r="1.75" class="grid-main" vector-effect="non-scaling-stroke">
+                            <animateMotion dur="${newDur.gridMainToHouse}s"
+                              repeatCount="indefinite" calcMode="linear">
+                              <mpath href="#${this._svgId('grid-main-to-house')}" />
+                            </animateMotion>
+                          </circle>`
+                        : ''}
+                    </svg>`
+                  : ''}
               </div>
             ` : ''}
             ${grid.has
