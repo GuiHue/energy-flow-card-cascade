@@ -1733,6 +1733,78 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                         : ''}
                     </svg>`
                   : ''}
+                ${gridMain.has && intermediateObjs[1]?.has && this.showLine(intermediateObjs[1].state || 0)
+                  ? html`<svg width="80" height="80"
+                      style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                      <path d="M47 -80 V-5 A40,40 0 0,0 87 35 H${rightReach}"
+                        id="${this._svgId('house-to-intermediate1')}"
+                        class="intermediate-1"
+                        vector-effect="non-scaling-stroke" />
+                      ${intermediateObjs[1].state
+                        ? svg`<circle r="1.75" class="intermediate-1" vector-effect="non-scaling-stroke">
+                            <animateMotion dur="${newDur.intermediateFromHouse1}s"
+                              repeatCount="indefinite" calcMode="linear"
+                              keyPoints="1;0" keyTimes="0;1">
+                              <mpath href="#${this._svgId('house-to-intermediate1')}" />
+                            </animateMotion>
+                          </circle>`
+                        : ''}
+                    </svg>`
+                  : ''}
+                ${gridMain.has && intermediateObjs[1]?.has && this.showLine(intermediateObjs[1].state || 0)
+                  ? html`<svg width="80" height="80"
+                      style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                      <path d="M37 -80 V-5 A40,40 0 0,1 -3 35 H${leftReach - 20}"
+                        id="${this._svgId('main-to-intermediate1')}"
+                        class="intermediate-1"
+                        vector-effect="non-scaling-stroke" />
+                      ${intermediateObjs[1].state
+                        ? svg`<circle r="1.75" class="intermediate-1" vector-effect="non-scaling-stroke">
+                            <animateMotion dur="${newDur.intermediateFromMain1}s"
+                              repeatCount="indefinite" calcMode="linear"
+                              keyPoints="1;0" keyTimes="0;1">
+                              <mpath href="#${this._svgId('main-to-intermediate1')}" />
+                            </animateMotion>
+                          </circle>`
+                        : ''}
+                    </svg>`
+                  : ''}
+                ${gridMain.has && intermediateObjs[0]?.has && this.showLine(intermediateObjs[0].state || 0)
+                  ? html`<svg width="80" height="80"
+                      style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                      <path d="M47 160 V85 A40,40 0 0,1 87 45 H${rightReach}"
+                        id="${this._svgId('house-to-intermediate0')}"
+                        class="intermediate-0"
+                        vector-effect="non-scaling-stroke" />
+                      ${intermediateObjs[0].state
+                        ? svg`<circle r="1.75" class="intermediate-0" vector-effect="non-scaling-stroke">
+                            <animateMotion dur="${newDur.intermediateFromHouse0}s"
+                              repeatCount="indefinite" calcMode="linear"
+                              keyPoints="1;0" keyTimes="0;1">
+                              <mpath href="#${this._svgId('house-to-intermediate0')}" />
+                            </animateMotion>
+                          </circle>`
+                        : ''}
+                    </svg>`
+                  : ''}
+                ${gridMain.has && intermediateObjs[0]?.has && this.showLine(intermediateObjs[0].state || 0)
+                  ? html`<svg width="80" height="80"
+                      style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                      <path d="M37 160 V85 A40,40 0 0,0 -3 45 H${leftReach - 20}"
+                        id="${this._svgId('main-to-intermediate0')}"
+                        class="intermediate-0"
+                        vector-effect="non-scaling-stroke" />
+                      ${intermediateObjs[0].state
+                        ? svg`<circle r="1.75" class="intermediate-0" vector-effect="non-scaling-stroke">
+                            <animateMotion dur="${newDur.intermediateFromMain0}s"
+                              repeatCount="indefinite" calcMode="linear"
+                              keyPoints="1;0" keyTimes="0;1">
+                              <mpath href="#${this._svgId('main-to-intermediate0')}" />
+                            </animateMotion>
+                          </circle>`
+                        : ''}
+                    </svg>`
+                  : ''}
               </div>
             ` : ''}
             ${grid.has
