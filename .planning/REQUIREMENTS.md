@@ -34,11 +34,11 @@
 - [ ] **MK8-05**: Render flow lines from gridHouse to each intermediate consumer (curved paths)
 - [ ] **MK8-06**: Render flow lines from gridMain to each intermediate consumer (curved paths)
 - [ ] **MK8-07**: Render horizontal flow line from gridMain to gridHouse
-- [ ] **MK8-08**: Add energy calculation logic for intermediate consumer flows
+- [x] **MK8-08**: Add energy calculation logic for intermediate consumer flows
 - [ ] **MK8-09**: Support secondary info display on intermediate circles (entity, unit, decimals)
-- [ ] **MK8-10**: Support per-flow entity overrides for intermediate flow lines (flowFromGridHouse, flowFromGridMain)
+- [x] **MK8-10**: Support per-flow entity overrides for intermediate flow lines (flowFromGridHouse, flowFromGridMain)
 - [ ] **MK8-11**: Support tap actions (tap, hold, double-tap) on intermediate entities
-- [ ] **MK8-12**: When gridMain is not configured, card renders with single grid (backward compat)
+- [x] **MK8-12**: When gridMain is not configured, card renders with single grid (backward compat)
 
 ### Editor
 
@@ -101,11 +101,11 @@
 | MK8-05 | Phase 3 | Pending |
 | MK8-06 | Phase 3 | Pending |
 | MK8-07 | Phase 3 | Pending |
-| MK8-08 | Phase 3 | Pending |
+| MK8-08 | Phase 3 | Complete |
 | MK8-09 | Phase 3 | Pending |
-| MK8-10 | Phase 3 | Pending |
+| MK8-10 | Phase 3 | Complete |
 | MK8-11 | Phase 3 | Pending |
-| MK8-12 | Phase 3 | Pending |
+| MK8-12 | Phase 3 | Complete |
 | EDIT-01 | Phase 4 | Pending |
 | EDIT-02 | Phase 4 | Pending |
 | EDIT-03 | Phase 4 | Pending |

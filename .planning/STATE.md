@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 03-02-PLAN.md (MK8 type contracts and CSS foundation)
-last_updated: "2026-03-06T21:24:20.397Z"
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-03-06T21:24:49.781Z"
 last_activity: 2026-03-06 — Completed plan 02-03 style cleanup and visual verification
 progress:
   total_phases: 4
   completed_phases: 2
   total_plans: 10
-  completed_plans: 6
+  completed_plans: 7
   percent: 100
 ---
 
@@ -52,6 +52,7 @@ Progress: [██████████] 100%
 
 *Updated after each plan completion*
 | Phase 03-mk8-entity-rendering P02 | 2 | 2 tasks | 4 files |
+| Phase 03-mk8-entity-rendering P01 | 3 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,9 @@ Recent decisions affecting current work:
 - [02-03]: Split spacer SVG into separate per-flow-line SVG elements -- Lit svg`` fragments inside shared html`` SVG caused mpath href ID resolution failure
 - [02-03]: Path elements must be in html`` context, animated circles in svg`` context for mpath href to work
 - [Phase 03-02]: flowFromGridHouse/flowFromGridMain use camelCase (locked per CONTEXT.md); gridMain CSS properties are separate from existing grid CSS to prevent collision; editor schema for grid_main/intermediates deferred to Phase 4
+- [Phase 03-mk8-entity-rendering]: computeFlowGeometry signature changed to (hasGridMain, hasIndividuals); call site bridges with false until Plan 03
+- [Phase 03-mk8-entity-rendering]: MK8 intermediate default calculation assigns gridMain-gridHouse delta to flowFromGridMain, 0 to flowFromGridHouse
+- [Phase 03-mk8-entity-rendering]: EnergyOutputs uses null (not 0) for entity-not-configured signals, matching existing card state pattern
 
 ### Pending Todos
 
@@ -84,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T21:24:20.396Z
-Stopped at: Completed 03-02-PLAN.md (MK8 type contracts and CSS foundation)
+Last session: 2026-03-06T21:24:49.779Z
+Stopped at: Completed 03-01-PLAN.md
 Resume file: None
