@@ -7,24 +7,43 @@ import {
 } from "../src/utils/computeFlowGeometry";
 
 describe("computeFlowGeometry", () => {
-  test("returns numCols=3 and rowMaxWidth=360 when hasIndividuals is false", () => {
-    const result: FlowGeometry = computeFlowGeometry(false);
+  // Backward compat: original 1-arg behavior mapped to hasGridMain=false
+  test("(false, false) returns numCols=3 and rowMaxWidth=360 (no gridMain, no individuals)", () => {
+    const result: FlowGeometry = computeFlowGeometry(false, false);
     expect(result.numCols).toBe(3);
     expect(result.rowMaxWidth).toBe(360);
   });
 
-  test("returns numCols=4 and rowMaxWidth=500 when hasIndividuals is true", () => {
-    const result: FlowGeometry = computeFlowGeometry(true);
+  test("(false, true) returns numCols=4 and rowMaxWidth=500 (no gridMain, with individuals)", () => {
+    const result: FlowGeometry = computeFlowGeometry(false, true);
     expect(result.numCols).toBe(4);
     expect(result.rowMaxWidth).toBe(500);
   });
 
-  test("rowMaxWidth follows formula numCols * 140 - 60", () => {
-    const noIndiv = computeFlowGeometry(false);
-    expect(noIndiv.rowMaxWidth).toBe(noIndiv.numCols * 140 - 60);
+  // MK8 cases: hasGridMain=true adds a base column
+  test("(true, false) returns numCols=5 and rowMaxWidth=640 (gridMain, no individuals)", () => {
+    const result: FlowGeometry = computeFlowGeometry(true, false);
+    expect(result.numCols).toBe(5);
+    expect(result.rowMaxWidth).toBe(640);
+  });
 
-    const withIndiv = computeFlowGeometry(true);
-    expect(withIndiv.rowMaxWidth).toBe(withIndiv.numCols * 140 - 60);
+  test("(true, true) returns numCols=6 and rowMaxWidth=780 (gridMain + individuals)", () => {
+    const result: FlowGeometry = computeFlowGeometry(true, true);
+    expect(result.numCols).toBe(6);
+    expect(result.rowMaxWidth).toBe(780);
+  });
+
+  test("rowMaxWidth follows formula numCols * 140 - 60 for all combinations", () => {
+    const combos: [boolean, boolean][] = [
+      [false, false],
+      [false, true],
+      [true, false],
+      [true, true],
+    ];
+    for (const [hasGridMain, hasIndividuals] of combos) {
+      const result = computeFlowGeometry(hasGridMain, hasIndividuals);
+      expect(result.rowMaxWidth).toBe(result.numCols * 140 - 60);
+    }
   });
 });
 
@@ -50,6 +69,24 @@ describe("computeFlowCoords", () => {
     // rightReach = 80 + 60 + 40 = 180
     expect(result.rightReach).toBe(180);
     // straightLineLength = 180 - (-100) = 280
+    expect(result.straightLineLength).toBe(280);
+  });
+
+  test("width=640, cols=5 returns correct coordinates (MK8 without individuals)", () => {
+    const result = computeFlowCoords(640, 5);
+    // gapBetweenCircles = (640 - 5*80) / (5-1) = (640-400)/4 = 60
+    expect(result.gapBetweenCircles).toBe(60);
+    expect(result.leftReach).toBe(-100);
+    expect(result.rightReach).toBe(180);
+    expect(result.straightLineLength).toBe(280);
+  });
+
+  test("width=780, cols=6 returns correct coordinates (full MK8)", () => {
+    const result = computeFlowCoords(780, 6);
+    // gapBetweenCircles = (780 - 6*80) / (6-1) = (780-480)/5 = 60
+    expect(result.gapBetweenCircles).toBe(60);
+    expect(result.leftReach).toBe(-100);
+    expect(result.rightReach).toBe(180);
     expect(result.straightLineLength).toBe(280);
   });
 

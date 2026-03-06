@@ -1108,7 +1108,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
 
     // Compute flow geometry for inline SVG paths
     const hasIndividuals = individual1.has || individual2.has;
-    const geo = computeFlowGeometry(hasIndividuals);
+    const geo = computeFlowGeometry(false, hasIndividuals); // false: gridMain detection added in Plan 03
     this.style.setProperty('--row-max-width', `${geo.rowMaxWidth}px`);
     const actualRowWidth = Math.min(this._width || geo.rowMaxWidth, geo.rowMaxWidth);
     const { leftReach, rightReach, straightLineLength } = computeFlowCoords(actualRowWidth, geo.numCols);

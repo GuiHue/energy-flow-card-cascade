@@ -2,8 +2,10 @@
  * Flow geometry computation for inline SVG layout.
  *
  * Computes column counts, row widths, and dynamic SVG coordinates
- * used by the inline flow line system. Phase 2 scope: single grid only
- * (no gridMain parameter; that comes in Phase 3).
+ * used by the inline flow line system.
+ *
+ * Phase 2 scope: single grid (hasGridMain=false).
+ * Phase 3 MK8: hasGridMain=true expands to 5-6 columns.
  */
 
 export interface FlowGeometry {
@@ -12,13 +14,21 @@ export interface FlowGeometry {
 }
 
 /**
- * Compute the flow geometry based on whether individual entities are present.
+ * Compute the flow geometry based on grid topology and individual entities.
  *
+ * Column layout:
+ * - hasGridMain=false, hasIndividuals=false → 3 cols (standard, no extras)
+ * - hasGridMain=false, hasIndividuals=true  → 4 cols (standard + individuals)
+ * - hasGridMain=true,  hasIndividuals=false → 5 cols (MK8 intermediate)
+ * - hasGridMain=true,  hasIndividuals=true  → 6 cols (MK8 full)
+ *
+ * @param hasGridMain    - Whether the layout includes a gridMain meter column (MK8)
  * @param hasIndividuals - Whether the layout includes individual entity columns
  * @returns FlowGeometry with column count and maximum row width
  */
-export function computeFlowGeometry(hasIndividuals: boolean): FlowGeometry {
-  const numCols = hasIndividuals ? 4 : 3;
+export function computeFlowGeometry(hasGridMain: boolean, hasIndividuals: boolean): FlowGeometry {
+  const baseCols = hasGridMain ? 5 : 3;
+  const numCols = baseCols + (hasIndividuals ? 1 : 0);
   const rowMaxWidth = numCols * 140 - 60;
   return { numCols, rowMaxWidth };
 }
