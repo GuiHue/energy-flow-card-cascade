@@ -28,10 +28,6 @@ export const styles = css`
     --secondary-text-grid-color: var(--primary-text-color);
     --secondary-text-home-color: var(--primary-text-color);
     --secondary-text-non-fossil-color: var(--primary-text-color);
-    --lines-svg-not-flat-line-height: 106%;
-    --lines-svg-not-flat-line-top: -3%;
-    --lines-svg-flat-width: calc(100% - 160px);
-    --lines-svg-not-flat-width: calc(103% - 165px);
   }
   :root {
   }
@@ -42,43 +38,12 @@ export const styles = css`
 
   .card-content,
   .row {
-    max-width: 470px;
+    max-width: var(--row-max-width, 470px);
   }
-  .lines {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 146px;
-    display: flex;
-    justify-content: center;
-    padding: 0 16px 16px;
-    box-sizing: border-box;
-  }
-  .lines.individual1-individual2 {
-    bottom: 110px;
-  }
-  .lines.high {
-    bottom: 100px;
-    height: 156px;
-  }
-  .lines svg {
-    width: var(--lines-svg-flat-width);
-    height: 100%;
-    max-width: 340px;
-  }
-
-  .lines svg:not(.flat-line) {
-    width: var(--lines-svg-not-flat-width);
-    height: var(--lines-svg-not-flat-line-height);
-    top: var(--lines-svg-not-flat-line-top);
-    position: relative;
-  }
-
   .row {
     display: flex;
     justify-content: space-between;
-    max-width: 500px;
+    max-width: var(--row-max-width, 470px);
     margin: 0 auto;
   }
   .circle-container {
@@ -86,6 +51,7 @@ export const styles = css`
     flex-direction: column;
     align-items: center;
     z-index: 2;
+    flex-shrink: 0;
   }
   .circle-container.solar {
     margin: 0 4px;
@@ -110,6 +76,7 @@ export const styles = css`
   }
   .spacer {
     width: 84px;
+    flex-shrink: 0;
   }
   .circle {
     width: 80px;
