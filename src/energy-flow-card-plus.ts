@@ -1461,91 +1461,103 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                 </div>`
               : html`<div class="spacer"></div>`}
             <div class="spacer" style="position:relative">
-              <svg width="80" height="80"
-                   style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
-                ${grid.has && this.showLine(grid.state.fromGrid)
-                  ? svg`<path d="M${leftReach} 40 h${straightLineLength}"
-                          id="${this._svgId('grid')}"
-                          class="grid"
-                          vector-effect="non-scaling-stroke" />
-                     ${grid.state.fromGrid
-                       ? svg`<circle r="1.75" class="grid" vector-effect="non-scaling-stroke">
-                           <animateMotion dur="${newDur.gridToHome}s"
-                             repeatCount="indefinite" calcMode="linear">
-                             <mpath href="#${this._svgId('grid')}" />
-                           </animateMotion>
-                         </circle>`
-                       : ''}`
-                  : ''}
-                ${solar.has && this.showLine(solar.state.toHome || 0)
-                  ? svg`<path d="M47 -80 V-5 A40,40 0 0,0 87 35 H${rightReach}"
-                          id="${this._svgId('solar')}"
-                          class="solar"
-                          vector-effect="non-scaling-stroke" />
-                     ${solar.state.toHome
-                       ? svg`<circle r="1.75" class="solar" vector-effect="non-scaling-stroke">
-                           <animateMotion dur="${newDur.solarToHome}s"
-                             repeatCount="indefinite" calcMode="linear">
-                             <mpath href="#${this._svgId('solar')}" />
-                           </animateMotion>
-                         </circle>`
-                       : ''}`
-                  : ''}
-                ${grid.hasReturnToGrid && solar.has && this.showLine(solar.state.toGrid ?? 0)
-                  ? svg`<path d="M37 -80 V-5 A40,40 0 0,1 -3 35 H${leftReach - 20}"
-                          id="${this._svgId('return')}"
-                          class="return"
-                          vector-effect="non-scaling-stroke" />
-                     ${solar.state.toGrid
-                       ? svg`<circle r="1.75" class="return" vector-effect="non-scaling-stroke">
-                           <animateMotion dur="${newDur.solarToGrid}s"
-                             repeatCount="indefinite" calcMode="linear">
-                             <mpath href="#${this._svgId('return')}" />
-                           </animateMotion>
-                         </circle>`
-                       : ''}`
-                  : ''}
-                ${battery.has && this.showLine(battery.state.toHome)
-                  ? svg`<path d="M47 160 V85 A40,40 0 0,1 87 45 H${rightReach}"
-                          id="${this._svgId('battery-home')}"
-                          class="battery-home"
-                          vector-effect="non-scaling-stroke" />
-                     ${battery.state.toHome
-                       ? svg`<circle r="1.75" class="battery-home" vector-effect="non-scaling-stroke">
-                           <animateMotion dur="${newDur.batteryToHome}s"
-                             repeatCount="indefinite" calcMode="linear">
-                             <mpath href="#${this._svgId('battery-home')}" />
-                           </animateMotion>
-                         </circle>`
-                       : ''}`
-                  : ''}
-                ${grid.has && battery.has && this.showLine(Math.max(grid.state.toBattery || 0, battery.state.toGrid || 0))
-                  ? svg`<path d="M37 160 V85 A40,40 0 0,0 -3 45 H${leftReach - 20}"
-                          id="${this._svgId('battery-grid')}"
-                          class=${classMap({
-                            'battery-from-grid': Boolean(grid.state.toBattery),
-                            'battery-to-grid': Boolean(battery.state.toGrid),
-                          })}
-                          vector-effect="non-scaling-stroke" />
-                     ${grid.state.toBattery
-                       ? svg`<circle r="1.75" class="battery-from-grid" vector-effect="non-scaling-stroke">
-                           <animateMotion dur="${newDur.batteryGrid}s"
-                             repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"
-                             calcMode="linear">
-                             <mpath href="#${this._svgId('battery-grid')}" />
-                           </animateMotion>
-                         </circle>`
-                       : ''}
-                     ${battery.state.toGrid
-                       ? svg`<circle r="1.75" class="battery-to-grid" vector-effect="non-scaling-stroke">
-                           <animateMotion dur="${newDur.batteryGrid}s"
-                             repeatCount="indefinite" calcMode="linear">
-                             <mpath href="#${this._svgId('battery-grid')}" />
-                           </animateMotion>
-                         </circle>`
-                       : ''}`
-                  : ''}
-              </svg>
+              ${grid.has && this.showLine(grid.state.fromGrid)
+                ? html`<svg width="80" height="80"
+                    style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                    <path d="M${leftReach} 40 h${straightLineLength}"
+                      id="${this._svgId('grid')}"
+                      class="grid"
+                      vector-effect="non-scaling-stroke" />
+                    ${grid.state.fromGrid
+                      ? svg`<circle r="1.75" class="grid" vector-effect="non-scaling-stroke">
+                          <animateMotion dur="${newDur.gridToHome}s"
+                            repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#${this._svgId('grid')}" />
+                          </animateMotion>
+                        </circle>`
+                      : ''}
+                  </svg>`
+                : ''}
+              ${solar.has && this.showLine(solar.state.toHome || 0)
+                ? html`<svg width="80" height="80"
+                    style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                    <path d="M47 -80 V-5 A40,40 0 0,0 87 35 H${rightReach}"
+                      id="${this._svgId('solar')}"
+                      class="solar"
+                      vector-effect="non-scaling-stroke" />
+                    ${solar.state.toHome
+                      ? svg`<circle r="1.75" class="solar" vector-effect="non-scaling-stroke">
+                          <animateMotion dur="${newDur.solarToHome}s"
+                            repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#${this._svgId('solar')}" />
+                          </animateMotion>
+                        </circle>`
+                      : ''}
+                  </svg>`
+                : ''}
+              ${grid.hasReturnToGrid && solar.has && this.showLine(solar.state.toGrid ?? 0)
+                ? html`<svg width="80" height="80"
+                    style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                    <path d="M37 -80 V-5 A40,40 0 0,1 -3 35 H${leftReach - 20}"
+                      id="${this._svgId('return')}"
+                      class="return"
+                      vector-effect="non-scaling-stroke" />
+                    ${solar.state.toGrid
+                      ? svg`<circle r="1.75" class="return" vector-effect="non-scaling-stroke">
+                          <animateMotion dur="${newDur.solarToGrid}s"
+                            repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#${this._svgId('return')}" />
+                          </animateMotion>
+                        </circle>`
+                      : ''}
+                  </svg>`
+                : ''}
+              ${battery.has && this.showLine(battery.state.toHome)
+                ? html`<svg width="80" height="80"
+                    style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                    <path d="M47 160 V85 A40,40 0 0,1 87 45 H${rightReach}"
+                      id="${this._svgId('battery-home')}"
+                      class="battery-home"
+                      vector-effect="non-scaling-stroke" />
+                    ${battery.state.toHome
+                      ? svg`<circle r="1.75" class="battery-home" vector-effect="non-scaling-stroke">
+                          <animateMotion dur="${newDur.batteryToHome}s"
+                            repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#${this._svgId('battery-home')}" />
+                          </animateMotion>
+                        </circle>`
+                      : ''}
+                  </svg>`
+                : ''}
+              ${grid.has && battery.has && this.showLine(Math.max(grid.state.toBattery || 0, battery.state.toGrid || 0))
+                ? html`<svg width="80" height="80"
+                    style="position:absolute;top:0;left:0;overflow:visible;pointer-events:none">
+                    <path d="M37 160 V85 A40,40 0 0,0 -3 45 H${leftReach - 20}"
+                      id="${this._svgId('battery-grid')}"
+                      class=${classMap({
+                        'battery-from-grid': Boolean(grid.state.toBattery),
+                        'battery-to-grid': Boolean(battery.state.toGrid),
+                      })}
+                      vector-effect="non-scaling-stroke" />
+                    ${grid.state.toBattery
+                      ? svg`<circle r="1.75" class="battery-from-grid" vector-effect="non-scaling-stroke">
+                          <animateMotion dur="${newDur.batteryGrid}s"
+                            repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1"
+                            calcMode="linear">
+                            <mpath href="#${this._svgId('battery-grid')}" />
+                          </animateMotion>
+                        </circle>`
+                      : ''}
+                    ${battery.state.toGrid
+                      ? svg`<circle r="1.75" class="battery-to-grid" vector-effect="non-scaling-stroke">
+                          <animateMotion dur="${newDur.batteryGrid}s"
+                            repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#${this._svgId('battery-grid')}" />
+                          </animateMotion>
+                        </circle>`
+                      : ''}
+                  </svg>`
+                : ''}
             </div>
             <div class="circle-container home">
               <div
