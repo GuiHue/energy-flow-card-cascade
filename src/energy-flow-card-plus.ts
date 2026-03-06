@@ -663,6 +663,9 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
         unit_white_space: config?.secondary_info?.unit_white_space,
         color_value: config?.secondary_info?.color_value,
         energyDateSelection: config?.secondary_info?.energy_date_selection || false,
+        displayZero: config?.secondary_info?.display_zero,
+        decimals: config?.secondary_info?.decimals,
+        displayZeroTolerance: config?.secondary_info?.display_zero_tolerance,
       },
     }));
 
@@ -1350,11 +1353,92 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     return html`
       <ha-card .header=${this._config.title}>
         <div class="card-content" id="energy-flow-card-plus">
-          ${solar.has || individual2.has || individual1.has || hasFossilFuelPercentage
+          ${solar.has || individual2.has || individual1.has || hasFossilFuelPercentage || (gridMain.has && intermediateObjs[1]?.has)
             ? html`<div class="row">
-                ${!hasFossilFuelPercentage || (!hasNonFossilFuelUsage && entities.fossil_fuel_percentage?.display_zero === false)
+                ${gridMain.has ? html`
+                  ${!hasFossilFuelPercentage || (!hasNonFossilFuelUsage && entities.fossil_fuel_percentage?.display_zero === false)
+                    ? html`<div class="spacer"></div>`
+                    : html`<div class="circle-container low-carbon" style="margin-right:4px;height:130px">
+                        <span class="label">${nonFossilName}</span>
+                        <div
+                          class="circle"
+                          @click=${(e: { stopPropagation: () => void }) => {
+                            this.openDetails(e, entities.fossil_fuel_percentage?.entity);
+                          }}
+                          @keyDown=${(e: { key: string; stopPropagation: () => void }) => {
+                            if (e.key === 'Enter') {
+                              this.openDetails(e, entities.fossil_fuel_percentage?.entity);
+                            }
+                          }}
+                        >
+                          ${generalSecondarySpan(nonFossil, 'nonFossilFuel')}
+                          <ha-icon
+                            .icon=${nonFossilIcon}
+                            class="low-carbon"
+                            style="${nonFossil.secondary.has ? 'padding-top: 2px;' : 'padding-top: 0px;'}
+                            ${entities.fossil_fuel_percentage?.display_zero_state !== false ||
+                            (nonFossilFuelenergy || 0) > (entities.fossil_fuel_percentage?.display_zero_tolerance || 0)
+                              ? 'padding-bottom: 2px;'
+                              : 'padding-bottom: 0px;'}"
+                          ></ha-icon>
+                          ${entities.fossil_fuel_percentage?.display_zero_state !== false || hasNonFossilFuelUsage !== false
+                            ? html`
+                                <span class="low-carbon"
+                                  >${this.displayValue(
+                                    entities.fossil_fuel_percentage?.state_type === 'percentage' ? lowCarbonPercentage || 0 : lowCarbonEnergy || 0,
+                                    entities.fossil_fuel_percentage?.state_type === 'percentage' ? '%' : undefined,
+                                    entities.fossil_fuel_percentage?.unit_white_space,
+                                    entities.fossil_fuel_percentage?.decimals,
+                                  )}</span
+                                >
+                              `
+                            : ''}
+                        </div>
+                        ${this.showLine(nonFossilFuelenergy || 0)
+                          ? html`
+                              <svg width="80" height="30">
+                                <path d="M40 -10 v40" class="low-carbon" id="${this._svgId('low-carbon')}" />
+                                ${hasNonFossilFuelUsage
+                                  ? svg`<circle
+                                r="2.4"
+                                class="low-carbon"
+                                vector-effect="non-scaling-stroke"
+                              >
+                                  <animateMotion
+                                    dur="${this.additionalCircleRate(entities.fossil_fuel_percentage?.calculate_flow_rate, newDur.nonFossil) || 0}s"
+                                    repeatCount="indefinite"
+                                    calcMode="linear"
+                                  >
+                                    <mpath href="#${this._svgId('low-carbon')}" />
+                                  </animateMotion>
+                              </circle>`
+                                  : ''}
+                              </svg>
+                            `
+                          : ''}
+                      </div>`}
+                  ${intermediateObjs[1]?.has ? html`
+                    <div class="circle-container intermediate intermediate-1">
+                      <span class="label">${intermediateObjs[1].name}</span>
+                      <div class="circle intermediate-1"
+                        @click=${(e: { stopPropagation: () => void }) => {
+                          this.openDetails(e, intermediateObjs[1].mainEntity);
+                        }}
+                        @keyDown=${(e: { key: string; stopPropagation: () => void }) => {
+                          if (e.key === 'Enter') this.openDetails(e, intermediateObjs[1].mainEntity);
+                        }}
+                      >
+                        ${individualSecondarySpan(intermediateObjs[1] as Individual, 'intermediate-1')}
+                        <ha-icon .icon=${intermediateObjs[1].icon}></ha-icon>
+                        ${intermediateObjs[1].state !== null ? html`<span class="intermediate-1">${this.displayValue(intermediateObjs[1].state, intermediateObjs[1].unit, intermediateObjs[1].unit_white_space, intermediateObjs[1].decimals)}</span>` : ''}
+                      </div>
+                    </div>
+                  ` : html`<div class="spacer"></div>`}
+                  <div class="spacer"></div>
+                ` : ''}
+                ${!gridMain.has && (!hasFossilFuelPercentage || (!hasNonFossilFuelUsage && entities.fossil_fuel_percentage?.display_zero === false))
                   ? html`<div class="spacer"></div>`
-                  : html`<div class="circle-container low-carbon">
+                  : !gridMain.has ? html`<div class="circle-container low-carbon">
                       <span class="label">${nonFossilName}</span>
                       <div
                         class="circle"
@@ -1412,7 +1496,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                             </svg>
                           `
                         : ''}
-                    </div>`}
+                    </div>` : ''}
                 ${solar.has
                   ? html`<div class="circle-container solar">
                       <span class="label">${solarName}</span>
@@ -1571,6 +1655,70 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               </div>`
             : html``}
           <div class="row">
+            ${gridMain.has ? html`
+              <div class="circle-container grid-main">
+                <div
+                  class="circle"
+                  @click=${(e: { stopPropagation: () => void }) => {
+                    this.openDetails(e, gridMain.mainEntity);
+                  }}
+                  @keyDown=${(e: { key: string; stopPropagation: () => void }) => {
+                    if (e.key === 'Enter') {
+                      this.openDetails(e, gridMain.mainEntity);
+                    }
+                  }}
+                >
+                  ${generalSecondarySpan(gridMain, 'grid-main')}
+                  <ha-icon .icon=${gridMain.icon}></ha-icon>
+                  ${(entities.grid_main?.display_state === 'two_way' ||
+                    entities.grid_main?.display_state === undefined ||
+                    (entities.grid_main?.display_state === 'one_way' && (gridMain.state.toGrid ?? 0) > 0) ||
+                    (entities.grid_main?.display_state === 'one_way_no_zero' &&
+                      (gridMain.state.fromGrid === null || gridMain.state.fromGrid === 0) &&
+                      gridMain.state.toGrid !== 0)) &&
+                  gridMain.state.toGrid !== null &&
+                  !gridMain.powerOutage.isOutage
+                    ? html`<span
+                        class="return"
+                        @click=${(e: { stopPropagation: () => void }) => {
+                          const target = Array.isArray(entities.grid_main!.entity.production)
+                            ? entities?.grid_main?.entity?.production[0]
+                            : entities?.grid_main?.entity.production;
+                          this.openDetails(e, target);
+                        }}
+                        @keyDown=${(e: { key: string; stopPropagation: () => void }) => {
+                          if (e.key === 'Enter') {
+                            const target = Array.isArray(entities.grid_main!.entity.production)
+                              ? entities?.grid_main?.entity?.production[0]
+                              : entities?.grid_main?.entity.production;
+                            this.openDetails(e, target);
+                          }
+                        }}
+                      >
+                        <ha-icon class="small" .icon=${'mdi:arrow-left'}></ha-icon>
+                        ${this.displayValue(gridMain.state.toGrid)}
+                      </span>`
+                    : null}
+                  ${(entities.grid_main?.display_state === 'two_way' ||
+                    entities.grid_main?.display_state === undefined ||
+                    (entities.grid_main?.display_state === 'one_way' && gridMain.state.fromGrid > 0) ||
+                    (entities.grid_main?.display_state === 'one_way_no_zero' && (gridMain.state.toGrid === null || gridMain.state.toGrid === 0))) &&
+                  gridMain.state.fromGrid !== null &&
+                  !gridMain.powerOutage.isOutage
+                    ? html` <span class="consumption">
+                        <ha-icon class="small" .icon=${'mdi:arrow-right'}></ha-icon>${this.displayValue(gridMain.state.fromGrid)}
+                      </span>`
+                    : ''}
+                  ${gridMain.powerOutage.isOutage
+                    ? html`<span class="grid power-outage"> ${entities.grid_main?.power_outage?.label_alert || html`Power<br />Outage`} </span>`
+                    : ''}
+                </div>
+                <span class="label">${gridMain.name}</span>
+              </div>
+              <div class="spacer" style="position:relative">
+                <!-- MK8 flow lines (gridMain to gridHouse) inserted by Plan 04 -->
+              </div>
+            ` : ''}
             ${grid.has
               ? html` <div class="circle-container grid">
                   <div
@@ -1800,9 +1948,28 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
               ${this.showLine(individual1.state || 0) && individual2.has ? '' : html` <span class="label">${homeName}</span>`}
             </div>
           </div>
-          ${battery.has || (individual1.has && individual2.has)
+          ${battery.has || (individual1.has && individual2.has) || (gridMain.has && intermediateObjs[0]?.has)
             ? html`<div class="row">
-                <div class="spacer"></div>
+                ${gridMain.has ? html`
+                  ${intermediateObjs[0]?.has ? html`
+                    <div class="circle-container intermediate intermediate-0">
+                      <div class="circle intermediate-0"
+                        @click=${(e: { stopPropagation: () => void }) => {
+                          this.openDetails(e, intermediateObjs[0].mainEntity);
+                        }}
+                        @keyDown=${(e: { key: string; stopPropagation: () => void }) => {
+                          if (e.key === 'Enter') this.openDetails(e, intermediateObjs[0].mainEntity);
+                        }}
+                      >
+                        ${individualSecondarySpan(intermediateObjs[0] as Individual, 'intermediate-0')}
+                        <ha-icon .icon=${intermediateObjs[0].icon}></ha-icon>
+                        ${intermediateObjs[0].state !== null ? html`<span class="intermediate-0">${this.displayValue(intermediateObjs[0].state, intermediateObjs[0].unit, intermediateObjs[0].unit_white_space, intermediateObjs[0].decimals)}</span>` : ''}
+                      </div>
+                      <span class="label">${intermediateObjs[0].name}</span>
+                    </div>
+                  ` : html`<div class="spacer"></div>`}
+                  <div class="spacer"></div>
+                ` : html`<div class="spacer"></div>`}
                 ${battery.has
                   ? html` <div class="circle-container battery">
                       <div
