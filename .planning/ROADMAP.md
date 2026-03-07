@@ -79,11 +79,11 @@ Plans:
   2. User can add, edit, reorder (drag-and-drop), and delete intermediate devices through a dedicated editor page
   3. Intermediate device form includes entity picker, name, icon, colors, secondary info, per-flow overrides, and tap action fields
   4. All new editor labels (grid_house, grid_main, intermediate, flowFromGridHouse, flowFromGridMain) display in the user's language across all 15 supported languages
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD
-- [ ] 04-02: TBD
+- [ ] 04-01-PLAN.md — Config migration (intermediates array to flat fields), localization keys for all 15 language files, i18n test fix
+- [ ] 04-02-PLAN.md — Intermediate editor schema, conditional MK8 entity sections, Enable Grid Main toggle wiring
 
 ## Progress
 
@@ -99,4 +99,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 ---
 *Roadmap created: 2026-03-05*
-*Last updated: 2026-03-06*
+*Last updated: 2026-03-08*
