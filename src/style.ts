@@ -65,15 +65,12 @@ export const styles = css`
     flex-shrink: 0;
   }
   .circle-container.solar {
-    margin: 0 4px;
     height: 130px;
   }
   .circle-container.individual2 {
-    margin-left: 4px;
     height: 130px;
   }
   .circle-container.individual1 {
-    margin-left: 4px;
     height: 130px;
   }
   .circle-container.individual1.bottom {
@@ -86,7 +83,7 @@ export const styles = css`
     justify-content: flex-end;
   }
   .spacer {
-    width: 84px;
+    width: 80px;
     flex-shrink: 0;
   }
   .circle {
@@ -185,7 +182,6 @@ export const styles = css`
     border-color: var(--individualone-color);
   }
   .circle-container.low-carbon {
-    margin-right: 4px;
     height: 130px;
   }
   .low-carbon path {
@@ -350,7 +346,6 @@ export const styles = css`
   }
 
   .circle-container.grid-main {
-    margin: 0 4px;
     height: 130px;
   }
   .grid-main .circle {
