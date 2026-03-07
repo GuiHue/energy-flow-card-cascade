@@ -1527,7 +1527,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
                       ${battery.has && solar.has && this.showLine(solar.state.toBattery || 0)
                         ? html`<svg width="80" height="30"
                             style="overflow:visible;pointer-events:none">
-                            <path d="M40 -10 v150"
+                            <path d="M40 -10 v${gridMain.has ? 184 : 150}"
                               id="${this._svgId('battery-solar')}"
                               class="battery-solar"
                               vector-effect="non-scaling-stroke" />
