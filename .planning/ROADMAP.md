@@ -14,8 +14,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Prep and Type Cleanup** - Fix tech debt (duplicate types, typos, SVG ID collisions) before the risky SVG migration (completed 2026-03-06)
 - [x] **Phase 2: Inline SVG Migration** - Replace overlay SVG flow lines with inline pixel-coordinate SVGs and adaptive column layout (completed 2026-03-06)
-- [ ] **Phase 3: MK8 Entity Rendering** - Add gridMain/gridHouse split, intermediate consumers, all MK8 flow lines and energy calculations
+- [x] **Phase 3: MK8 Entity Rendering** - Add gridMain/gridHouse split, intermediate consumers, all MK8 flow lines and energy calculations (completed 2026-03-07)
 - [x] **Phase 4: Visual Editor and Localization** - Build editor pages for grid_main, grid_house, intermediates with drag-and-drop, plus all 15 language files (completed 2026-03-08)
+- [ ] **Phase 5: Verification Gaps and Cleanup** - Close audit gaps: Phase 3 verification, debug CSS removal, ROADMAP/SUMMARY fixes
 
 ## Phase Details
 
@@ -64,11 +65,11 @@ Plans:
 **Plans**: 5 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — TDD: Extract energy calculations into pure function + expand computeFlowGeometry for MK8 columns
-- [ ] 03-02-PLAN.md — Define MK8 types (IntermediateDeviceType, gridMain config), schema validation, CSS custom properties
-- [ ] 03-03-PLAN.md — Wire gridMain/gridHouse state objects, intermediate rendering, energy calc integration, MK8 column layout
-- [ ] 03-04-PLAN.md — Add MK8 flow line SVGs (gridMain-to-gridHouse horizontal, intermediate curved lines)
-- [ ] 03-05-PLAN.md — Full test suite, build verification, and visual backward compat checkpoint
+- [x] 03-01-PLAN.md — TDD: Extract energy calculations into pure function + expand computeFlowGeometry for MK8 columns
+- [x] 03-02-PLAN.md — Define MK8 types (IntermediateDeviceType, gridMain config), schema validation, CSS custom properties
+- [x] 03-03-PLAN.md — Wire gridMain/gridHouse state objects, intermediate rendering, energy calc integration, MK8 column layout
+- [x] 03-04-PLAN.md — Add MK8 flow line SVGs (gridMain-to-gridHouse horizontal, intermediate curved lines)
+- [x] 03-05-PLAN.md — Full test suite, build verification, and visual backward compat checkpoint
 
 ### Phase 4: Visual Editor and Localization
 **Goal**: Users can configure all MK8 entities through the visual editor without writing YAML, with all labels localized
@@ -82,20 +83,35 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Config migration (intermediates array to flat fields), localization keys for all 15 language files, i18n test fix
-- [ ] 04-02-PLAN.md — Intermediate editor schema, conditional MK8 entity sections, Enable Grid Main toggle wiring
+- [x] 04-01-PLAN.md — Config migration (intermediates array to flat fields), localization keys for all 15 language files, i18n test fix
+- [x] 04-02-PLAN.md — Intermediate editor schema, conditional MK8 entity sections, Enable Grid Main toggle wiring
+
+### Phase 5: Verification Gaps and Cleanup
+**Goal**: Close all audit gaps — run Phase 3 verification, remove debug CSS, fix ROADMAP/SUMMARY tracking artifacts
+**Depends on**: Phase 4
+**Requirements**: MK8-01 through MK8-12 (re-verify), EDIT-01 through EDIT-06 + L10N-01 (SUMMARY fix)
+**Gap Closure:** Closes gaps from v1.0 milestone audit
+**Success Criteria** (what must be TRUE):
+  1. Phase 3 has a VERIFICATION.md with all 12 MK8 requirements verified
+  2. Phase 4 SUMMARY files list their requirements in `requirements_completed` frontmatter
+  3. Debug CSS `.entities-section * { background-color: #f00; }` is removed from ui-editor.ts
+  4. Re-audit passes with 33/33 requirements satisfied
+**Plans**: 1 plan
+
+Plans:
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Prep and Type Cleanup | 2/2 | Complete   | 2026-03-06 |
 | 2. Inline SVG Migration | 3/3 | Complete   | 2026-03-06 |
-| 3. MK8 Entity Rendering | 4/5 | In Progress|  |
+| 3. MK8 Entity Rendering | 5/5 | Complete   | 2026-03-07 |
 | 4. Visual Editor and Localization | 2/2 | Complete   | 2026-03-08 |
+| 5. Verification Gaps and Cleanup | 0/1 | Pending    |  |
 
 ---
 *Roadmap created: 2026-03-05*
