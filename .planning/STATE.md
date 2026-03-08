@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 4 context gathered
-last_updated: "2026-03-07T23:22:51.041Z"
-last_activity: 2026-03-07 — Completed plan 03-05 visual verification & quality gate
+status: completed
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-08T09:29:02.239Z"
+last_activity: 2026-03-08 — Completed plan 04-01 config migration and localization
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 10
-  completed_plans: 10
-  percent: 100
+  total_plans: 12
+  completed_plans: 11
+  percent: 92
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-03-05)
 
 ## Current Position
 
-Phase: 3 of 4 (MK8 Entity Rendering) -- complete
-Plan: 5 of 5 in current phase (visual verification approved)
-Status: Phase 03 complete (all 5 plans done, human-verified), ready for Phase 04
-Last activity: 2026-03-07 — Completed plan 03-05 visual verification & quality gate
+Phase: 4 of 4 (Visual Editor and Localization)
+Plan: 1 of 2 in current phase (config migration and localization complete)
+Status: Plan 04-01 complete, ready for Plan 04-02
+Last activity: 2026-03-08 — Completed plan 04-01 config migration and localization
 
-Progress: [██████████] 100%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [██████████] 100%
 | Phase 03-mk8-entity-rendering P02 | 2 | 2 tasks | 4 files |
 | Phase 03-mk8-entity-rendering P01 | 3 | 2 tasks | 5 files |
 | Phase 03-mk8-entity-rendering P04 | 1 | 2 tasks | 1 files |
+| Phase 04 P01 | 2 | 2 tasks | 20 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,8 @@ Recent decisions affecting current work:
 - [Phase 03-03]: Grid icon updated in two places -- initial construction guard AND post-power-outage check -- both pass gridMain.has to computeFieldIcon default arg
 - [Phase 03-mk8-entity-rendering]: Intermediate curves use keyPoints=1;0 to reverse dot direction -- paths drawn from intermediate outward, so reversal makes dot flow from grid toward intermediate
 - [Phase 03-mk8-entity-rendering]: Arc geometry A40,40 0 0,0/1 and coordinate values reused exactly from solar/battery curves -- intermediate slots at same row positions relative to Col2 spacer
+- [Phase 04]: Config migration mutates incoming config in-place before validation, matching existing setConfig pattern
+- [Phase 04]: intermediates[] deprecated field kept in EntitiesConfig and schema for backward compat
 
 ### Pending Todos
 
@@ -96,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-07T23:22:51.039Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-visual-editor-and-localization/04-CONTEXT.md
+Last session: 2026-03-08T09:29:02.237Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None

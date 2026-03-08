@@ -46,12 +46,12 @@
 - [ ] **EDIT-02**: Add grid_main editor sub-page reusing existing grid schema
 - [ ] **EDIT-03**: Add intermediate editor page with drag-and-drop sortable device list
 - [ ] **EDIT-04**: Intermediate row editor with entity picker, edit/delete per device, ha-form with intermediate schema
-- [ ] **EDIT-05**: Add intermediate schema (entity, name, icon, colors, secondary_info, flowFromGridHouse, flowFromGridMain, tap_action)
+- [x] **EDIT-05**: Add intermediate schema (entity, name, icon, colors, secondary_info, flowFromGridHouse, flowFromGridMain, tap_action)
 - [ ] **EDIT-06**: Add sidebar navigation items for grid_house, grid_main, intermediate pages
 
 ### Localization
 
-- [ ] **L10N-01**: Add editor keys (grid_house, grid_main, intermediate, flowFromGridHouse, flowFromGridMain) to all 15 language files
+- [x] **L10N-01**: Add editor keys (grid_house, grid_main, intermediate, flowFromGridHouse, flowFromGridMain) to all 15 language files
 
 ## v2 Requirements
 
@@ -110,9 +110,9 @@
 | EDIT-02 | Phase 4 | Pending |
 | EDIT-03 | Phase 4 | Pending |
 | EDIT-04 | Phase 4 | Pending |
-| EDIT-05 | Phase 4 | Pending |
+| EDIT-05 | Phase 4 | Complete |
 | EDIT-06 | Phase 4 | Pending |
-| L10N-01 | Phase 4 | Pending |
+| L10N-01 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 33 total
