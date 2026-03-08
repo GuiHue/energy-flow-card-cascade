@@ -5,7 +5,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { fireEvent, HomeAssistant, LovelaceCardEditor } from 'custom-card-helpers';
 import { assert } from 'superstruct';
-import { EnergyFlowCardPlusConfig } from '../energy-flow-card-plus-config';
+import { EnergyFlowCardCascadeConfig } from '../energy-flow-card-cascade-config';
 import { cardConfigStruct, generalConfigSchema, entitiesSchema, advancedOptionsSchema } from './schema/_schema-all';
 import localize from '../localize/localize';
 
@@ -19,12 +19,24 @@ export const loadHaForm = async () => {
   await card.getConfigElement();
 };
 
-@customElement('energy-flow-card-plus-editor')
-export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCardEditor {
+@customElement('energy-flow-card-cascade-editor')
+export class EnergyFlowCardCascadeEditor extends LitElement implements LovelaceCardEditor {
   @property({ attribute: false }) public hass!: HomeAssistant;
-  @state() private _config?: EnergyFlowCardPlusConfig;
+  @state() private _config?: EnergyFlowCardCascadeConfig;
 
-  public async setConfig(config: EnergyFlowCardPlusConfig): Promise<void> {
+  public async setConfig(config: EnergyFlowCardCascadeConfig): Promise<void> {
+    // Migrate deprecated intermediates[] array to flat intermediate1/intermediate2 fields
+    const intermediatesArr = config.entities?.intermediates;
+    if (Array.isArray(intermediatesArr)) {
+      if (!config.entities.intermediate1 && intermediatesArr[0]) {
+        (config.entities as any).intermediate1 = intermediatesArr[0];
+      }
+      if (!config.entities.intermediate2 && intermediatesArr[1]) {
+        (config.entities as any).intermediate2 = intermediatesArr[1];
+      }
+      delete (config.entities as any).intermediates;
+    }
+
     assert(config, cardConfigStruct);
     this._config = config;
   }
@@ -38,6 +50,7 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
     if (!this.hass || !this._config) {
       return nothing;
     }
+    const hasMk8 = !!this._config?.entities?.grid_main;
     const data = {
       ...this._config,
       energy_date_selection: this._config.energy_date_selection ?? true,
@@ -56,7 +69,7 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
         <ha-form
           .hass=${this.hass}
           .data=${data}
-          .schema=${entitiesSchema(localize)}
+          .schema=${entitiesSchema(localize, hasMk8)}
           .computeLabel=${this._computeLabelCallback}
           @value-changed=${this._valueChanged}
           class="entities-section"
@@ -77,6 +90,23 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
     if (!this._config || !this.hass) {
       return;
     }
+
+    // Handle "Enable Grid Main" toggle -- UI-only field, not persisted
+    if (config?.entities?.grid?._enable_grid_main !== undefined) {
+      const enabling = !!config.entities.grid._enable_grid_main;
+      // Remove the UI-only field from config
+      delete config.entities.grid._enable_grid_main;
+
+      if (enabling) {
+        // Activate MK8 mode: create empty grid_main entry
+        config.entities = { ...config.entities, grid_main: {} };
+      } else {
+        // Deactivate MK8 mode: remove grid_main, intermediate1, intermediate2
+        const { grid_main, intermediate1, intermediate2, ...restEntities } = config.entities;
+        config.entities = restEntities;
+      }
+    }
+
     fireEvent(this, 'config-changed', { config });
   }
 
@@ -91,10 +121,6 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
 
       ha-icon-button {
         align-self: center;
-      }
-
-      .entities-section * {
-        background-color: #f00;
       }
 
       .card-config {
@@ -129,6 +155,6 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
 
 declare global {
   interface HTMLElementTagNameMap {
-    'energy-flow-card-plus-editor': EnergyFlowCardPlusEditor;
+    'energy-flow-card-cascade-editor': EnergyFlowCardCascadeEditor;
   }
 }

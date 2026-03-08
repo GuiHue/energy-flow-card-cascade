@@ -3,6 +3,7 @@ import { gridSchema } from './grid';
 import { batterySchema } from './battery';
 import { solarSchema } from './solar';
 import { individualSchema } from './individual';
+import { intermediateSchema } from './intermediate';
 import { nonFossilSchema } from './fossil_fuel_percentage';
 import { homeSchema } from './home';
 import memoizeOne from 'memoize-one';
@@ -40,6 +41,10 @@ export const cardConfigStruct = assign(
       fossil_fuel_percentage: optional(any()),
       individual1: optional(any()),
       individual2: optional(any()),
+      grid_main: optional(any()),
+      intermediate1: optional(any()),
+      intermediate2: optional(any()),
+      intermediates: optional(any()),
     }),
   }),
 );
@@ -52,57 +57,47 @@ export const generalConfigSchema = [
   },
 ] as const;
 
-export const entitiesSchema = memoizeOne(localize => [
-  {
-    name: 'entities',
-    type: 'grid',
-    column_min_width: '400px',
-    schema: [
-      {
-        title: localize('editor.grid'),
-        name: 'grid',
-        type: 'expandable',
-        schema: gridSchema,
-      },
-      {
-        title: localize('editor.solar'),
-        name: 'solar',
-        type: 'expandable',
-        schema: solarSchema,
-      },
-      {
-        title: localize('editor.battery'),
-        name: 'battery',
-        type: 'expandable',
-        schema: batterySchema,
-      },
-      {
-        title: localize('editor.fossil_fuel_percentage'),
-        name: 'fossil_fuel_percentage',
-        type: 'expandable',
-        schema: nonFossilSchema,
-      },
-      {
-        title: localize('editor.home'),
-        name: 'home',
-        type: 'expandable',
-        schema: homeSchema,
-      },
-      {
-        title: `${localize('editor.individual')} 1`,
-        name: 'individual1',
-        type: 'expandable',
-        schema: individualSchema,
-      },
-      {
-        title: `${localize('editor.individual')} 2`,
-        name: 'individual2',
-        type: 'expandable',
-        schema: individualSchema,
-      },
-    ],
-  },
-]);
+export const entitiesSchema = memoizeOne((localize: (key: string) => string, hasMk8: boolean) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const entitySchemas: any[] = [];
+
+  if (hasMk8) {
+    // MK8 mode: show Grid House and Grid Main as separate expandable sections
+    entitySchemas.push(
+      { title: localize('editor.grid_house'), name: 'grid', type: 'expandable', schema: gridSchema },
+      { title: localize('editor.grid_main'), name: 'grid_main', type: 'expandable', schema: gridSchema },
+    );
+  } else {
+    // Standard mode: single Grid with "Enable Grid Main" toggle at the end
+    entitySchemas.push({
+      title: localize('editor.grid'),
+      name: 'grid',
+      type: 'expandable',
+      schema: [
+        ...gridSchema,
+        { name: '_enable_grid_main', label: localize('editor.enable_grid_main'), selector: { boolean: {} } },
+      ],
+    });
+  }
+
+  entitySchemas.push(
+    { title: localize('editor.solar'), name: 'solar', type: 'expandable', schema: solarSchema },
+    { title: localize('editor.battery'), name: 'battery', type: 'expandable', schema: batterySchema },
+    { title: localize('editor.fossil_fuel_percentage'), name: 'fossil_fuel_percentage', type: 'expandable', schema: nonFossilSchema },
+    { title: localize('editor.home'), name: 'home', type: 'expandable', schema: homeSchema },
+    { title: `${localize('editor.individual')} 1`, name: 'individual1', type: 'expandable', schema: individualSchema },
+    { title: `${localize('editor.individual')} 2`, name: 'individual2', type: 'expandable', schema: individualSchema },
+  );
+
+  if (hasMk8) {
+    entitySchemas.push(
+      { title: `${localize('editor.intermediate')} 1`, name: 'intermediate1', type: 'expandable', schema: intermediateSchema },
+      { title: `${localize('editor.intermediate')} 2`, name: 'intermediate2', type: 'expandable', schema: intermediateSchema },
+    );
+  }
+
+  return [{ name: 'entities', type: 'grid', column_min_width: '400px', schema: entitySchemas }];
+});
 
 export const advancedOptionsSchema = memoizeOne(localize => [
   {
