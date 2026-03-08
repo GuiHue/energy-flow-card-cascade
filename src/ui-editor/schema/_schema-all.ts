@@ -41,6 +41,8 @@ export const cardConfigStruct = assign(
       individual1: optional(any()),
       individual2: optional(any()),
       grid_main: optional(any()),
+      intermediate1: optional(any()),
+      intermediate2: optional(any()),
       intermediates: optional(any()),
     }),
   }),

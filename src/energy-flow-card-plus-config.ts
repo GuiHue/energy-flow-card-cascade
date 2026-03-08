@@ -87,7 +87,9 @@ export interface EntitiesConfig {
     color_circle?: boolean | 'production' | 'consumption';
     color?: ComboEntity;
   };
-  intermediates?: IntermediateDeviceType[];
+  intermediate1?: IntermediateDeviceType;
+  intermediate2?: IntermediateDeviceType;
+  intermediates?: IntermediateDeviceType[]; // DEPRECATED: use intermediate1/intermediate2
 }
 export interface EnergyFlowCardPlusConfig extends LovelaceCardConfig, mainConfigOptions {
   entities: EntitiesConfig;

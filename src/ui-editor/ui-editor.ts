@@ -25,6 +25,18 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
   @state() private _config?: EnergyFlowCardPlusConfig;
 
   public async setConfig(config: EnergyFlowCardPlusConfig): Promise<void> {
+    // Migrate deprecated intermediates[] array to flat intermediate1/intermediate2 fields
+    const intermediatesArr = config.entities?.intermediates;
+    if (Array.isArray(intermediatesArr)) {
+      if (!config.entities.intermediate1 && intermediatesArr[0]) {
+        (config.entities as any).intermediate1 = intermediatesArr[0];
+      }
+      if (!config.entities.intermediate2 && intermediatesArr[1]) {
+        (config.entities as any).intermediate2 = intermediatesArr[1];
+      }
+      delete (config.entities as any).intermediates;
+    }
+
     assert(config, cardConfigStruct);
     this._config = config;
   }

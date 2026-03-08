@@ -119,6 +119,22 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       );
     }
 
+    // Migrate deprecated intermediates[] array to flat intermediate1/intermediate2 fields
+    const intermediatesArr = config.entities?.intermediates;
+    if (Array.isArray(intermediatesArr)) {
+      if (!config.entities.intermediate1 && intermediatesArr[0]) {
+        (config.entities as any).intermediate1 = intermediatesArr[0];
+      }
+      if (!config.entities.intermediate2 && intermediatesArr[1]) {
+        (config.entities as any).intermediate2 = intermediatesArr[1];
+      }
+      delete (config.entities as any).intermediates;
+      console.warn(
+        '[energy-flow-card-plus] "intermediates" array is deprecated. ' +
+          'Please update your YAML to use "intermediate1" and "intermediate2" instead.',
+      );
+    }
+
     if (typeof config !== 'object') {
       throw new Error(localize('common.invalid_configuration'));
     } else if (!config.entities || (!config.entities?.battery?.entity && !config.entities?.grid?.entity && !config.entities?.solar?.entity)) {
@@ -635,7 +651,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     type Individual = typeof individual2 & typeof individual1;
 
     // ---- MK8: intermediate state objects (0-2) ----
-    const intermediateObjs = (entities.intermediates || []).slice(0, 2).map((config, index) => ({
+    const intermediateObjs = [entities.intermediate1, entities.intermediate2].filter(Boolean).map((config, index) => ({
       entity: config?.entity,
       mainEntity: Array.isArray(config?.entity) ? config?.entity[0] : (config?.entity as string | undefined),
       has: config?.entity !== undefined,
@@ -1093,8 +1109,9 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     if (gridMain.has) {
       intermediateObjs.forEach((intermediate, index) => {
         if (intermediate.has && intermediate.state) {
-          newDur[`intermediateFromHouse${index}`] = this.circleRate(intermediate.state, entities.intermediates?.[index]?.calculate_flow_rate as any);
-          newDur[`intermediateFromMain${index}`] = this.circleRate(intermediate.state, entities.intermediates?.[index]?.calculate_flow_rate as any);
+          const intermediateConfig = [entities.intermediate1, entities.intermediate2][index];
+          newDur[`intermediateFromHouse${index}`] = this.circleRate(intermediate.state, intermediateConfig?.calculate_flow_rate as any);
+          newDur[`intermediateFromMain${index}`] = this.circleRate(intermediate.state, intermediateConfig?.calculate_flow_rate as any);
         }
       });
       newDur.gridMainToHouse = this.circleRate(gridMain.state.fromGrid, undefined as any);
