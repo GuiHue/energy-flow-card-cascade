@@ -5,7 +5,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { fireEvent, HomeAssistant, LovelaceCardEditor } from 'custom-card-helpers';
 import { assert } from 'superstruct';
-import { EnergyFlowCardPlusConfig } from '../energy-flow-card-plus-config';
+import { EnergyFlowCardCascadeConfig } from '../energy-flow-card-cascade-config';
 import { cardConfigStruct, generalConfigSchema, entitiesSchema, advancedOptionsSchema } from './schema/_schema-all';
 import localize from '../localize/localize';
 
@@ -19,12 +19,12 @@ export const loadHaForm = async () => {
   await card.getConfigElement();
 };
 
-@customElement('energy-flow-card-plus-editor')
-export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCardEditor {
+@customElement('energy-flow-card-cascade-editor')
+export class EnergyFlowCardCascadeEditor extends LitElement implements LovelaceCardEditor {
   @property({ attribute: false }) public hass!: HomeAssistant;
-  @state() private _config?: EnergyFlowCardPlusConfig;
+  @state() private _config?: EnergyFlowCardCascadeConfig;
 
-  public async setConfig(config: EnergyFlowCardPlusConfig): Promise<void> {
+  public async setConfig(config: EnergyFlowCardCascadeConfig): Promise<void> {
     // Migrate deprecated intermediates[] array to flat intermediate1/intermediate2 fields
     const intermediatesArr = config.entities?.intermediates;
     if (Array.isArray(intermediatesArr)) {
@@ -123,10 +123,6 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
         align-self: center;
       }
 
-      .entities-section * {
-        background-color: #f00;
-      }
-
       .card-config {
         display: flex;
         flex-direction: column;
@@ -159,6 +155,6 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
 
 declare global {
   interface HTMLElementTagNameMap {
-    'energy-flow-card-plus-editor': EnergyFlowCardPlusEditor;
+    'energy-flow-card-cascade-editor': EnergyFlowCardCascadeEditor;
   }
 }

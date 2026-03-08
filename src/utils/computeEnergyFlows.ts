@@ -1,5 +1,5 @@
 /**
- * Pure energy calculation functions for energy-flow-card-plus.
+ * Pure energy calculation functions for energy-flow-card-cascade.
  *
  * Extracted from the render() energy calculation chain (lines 770-818 in the main card)
  * to enable comprehensive unit testing and to support MK8 intermediate consumer calculations.
@@ -115,7 +115,7 @@ export interface EnergyOutputs {
  * Compute all energy flow values from raw sensor inputs.
  *
  * This is a pure function — no side effects, no DOM access, no HA state reads.
- * It ports the exact logic from energy-flow-card-plus.ts lines 770-818 and
+ * It ports the exact logic from energy-flow-card-cascade.ts lines 770-818 and
  * extends it for MK8 intermediate consumer flows.
  *
  * @param inputs - Raw sensor values and flags from the card's entity configuration
@@ -158,7 +158,7 @@ export function computeEnergyFlows(inputs: EnergyInputs): EnergyOutputs {
   let batteryToHome: number | null = null;
 
   // ------------------------------------------------------------------
-  // Port of lines 771-817 from energy-flow-card-plus.ts
+  // Port of lines 771-817 from energy-flow-card-cascade.ts
   // ------------------------------------------------------------------
 
   // Solar to home

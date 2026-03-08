@@ -10,12 +10,12 @@ module.exports = {
       {
         replacements: [
           {
-            files: ["dist/energy-flow-card-plus.js"],
-            from: /Energy Flow Card Plus v(\d+\.\d+\.\d+)/,
-            to: "Energy Flow Card Plus v${nextRelease.version}",
+            files: ["dist/energy-flow-card-cascade.js"],
+            from: /Energy Flow Card Cascade v(\d+\.\d+\.\d+)/,
+            to: "Energy Flow Card Cascade v${nextRelease.version}",
             results: [
               {
-                file: "dist/energy-flow-card-plus.js",
+                file: "dist/energy-flow-card-cascade.js",
                 hasChanged: true,
                 numMatches: 2,
                 numReplacements: 2,

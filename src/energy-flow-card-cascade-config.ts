@@ -91,6 +91,6 @@ export interface EntitiesConfig {
   intermediate2?: IntermediateDeviceType;
   intermediates?: IntermediateDeviceType[]; // DEPRECATED: use intermediate1/intermediate2
 }
-export interface EnergyFlowCardPlusConfig extends LovelaceCardConfig, mainConfigOptions {
+export interface EnergyFlowCardCascadeConfig extends LovelaceCardConfig, mainConfigOptions {
   entities: EntitiesConfig;
 }

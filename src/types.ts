@@ -1,7 +1,7 @@
 import { ActionConfig, BaseActionConfig, HapticType, LovelaceCard, LovelaceCardEditor } from 'custom-card-helpers';
 import { HassEntity, HassServiceTarget } from 'home-assistant-js-websocket';
 import { UNIT_PREFIXES } from './const';
-import { EnergyFlowCardPlusConfig } from './energy-flow-card-plus-config';
+import { EnergyFlowCardCascadeConfig } from './energy-flow-card-cascade-config';
 
 declare global {
   interface HTMLElementTagNameMap {
@@ -82,7 +82,7 @@ export interface Section {
   min_width?: string;
 }
 
-export interface Config extends EnergyFlowCardPlusConfig {
+export interface Config extends EnergyFlowCardCascadeConfig {
   unit_prefix: '' | keyof typeof UNIT_PREFIXES;
   round: number;
   height: number;

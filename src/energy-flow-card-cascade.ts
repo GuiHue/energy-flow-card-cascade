@@ -18,20 +18,20 @@ import { defaultValues, getDefaultConfig } from './utils/get-default-config';
 import getElementWidth from './utils/get-element-width';
 import { computeFlowGeometry, computeFlowCoords } from './utils/computeFlowGeometry';
 import { computeEnergyFlows } from './utils/computeEnergyFlows';
-import { EntitiesConfig, EnergyFlowCardPlusConfig } from './energy-flow-card-plus-config';
+import { EntitiesConfig, EnergyFlowCardCascadeConfig } from './energy-flow-card-cascade-config';
 
 registerCustomCard({
-  type: 'energy-flow-card-plus',
-  name: 'Energy Flow Card Plus',
+  type: 'energy-flow-card-cascade',
+  name: 'Energy Flow Card Cascade',
   description: 'A custom card for displaying energy flow in Home Assistant. Inspired by the official Energy Distribution Card.',
 });
 
 const energyDataTimeout = 10000;
 const circleCircumference = 238.76104;
 
-@customElement('energy-flow-card-plus')
+@customElement('energy-flow-card-cascade')
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
+export default class EnergyFlowCardCascade extends SubscribeMixin(LitElement) {
   public static getStubConfig(hass: HomeAssistant): Record<string, unknown> {
     // get available energy entities
     return getDefaultConfig(hass);
@@ -40,7 +40,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
   // https://lit.dev/docs/components/properties/
   @property({ attribute: false }) public hass!: HomeAssistantReal;
 
-  @state() private _config!: EnergyFlowCardPlusConfig;
+  @state() private _config!: EnergyFlowCardCascadeConfig;
   @state() private states: HassEntities = {};
   @state() private entitiesArr: string[] = [];
   @state() private error?: Error | unknown;
@@ -55,7 +55,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
 
   public static async getConfigElement(): Promise<LovelaceCardEditor> {
     await import('./ui-editor/ui-editor');
-    return document.createElement('energy-flow-card-plus-editor');
+    return document.createElement('energy-flow-card-cascade-editor');
   }
 
   public hassSubscribe() {
@@ -106,7 +106,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
     ];
   }
 
-  public setConfig(config: EnergyFlowCardPlusConfig): void {
+  public setConfig(config: EnergyFlowCardCascadeConfig): void {
     // Migrate deprecated seconday_info typo field
     const fossilConfig = config.entities?.fossil_fuel_percentage as any;
     if (fossilConfig?.seconday_info !== undefined) {
@@ -114,7 +114,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
         fossilConfig.secondary_info = fossilConfig.seconday_info;
       }
       console.warn(
-        '[energy-flow-card-plus] "seconday_info" is deprecated in fossil_fuel_percentage. ' +
+        '[energy-flow-card-cascade] "seconday_info" is deprecated in fossil_fuel_percentage. ' +
           'Please update your YAML to use "secondary_info" instead.',
       );
     }
@@ -130,7 +130,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       }
       delete (config.entities as any).intermediates;
       console.warn(
-        '[energy-flow-card-plus] "intermediates" array is deprecated. ' +
+        '[energy-flow-card-cascade] "intermediates" array is deprecated. ' +
           'Please update your YAML to use "intermediate1" and "intermediate2" instead.',
       );
     }
@@ -1387,7 +1387,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
 
     return html`
       <ha-card .header=${this._config.title}>
-        <div class="card-content" id="energy-flow-card-plus">
+        <div class="card-content" id="energy-flow-card-cascade">
           ${solar.has || individual2.has || individual1.has || hasFossilFuelPercentage || (gridMain.has && intermediateObjs[1]?.has)
             ? html`<div class="row">
                 ${gridMain.has ? html`
@@ -2291,7 +2291,7 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       return;
     }
 
-    const elem = this?.shadowRoot?.querySelector('#energy-flow-card-plus');
+    const elem = this?.shadowRoot?.querySelector('#energy-flow-card-cascade');
     const widthStr = elem ? getComputedStyle(elem).getPropertyValue('width') : '0px';
     this._width = parseInt(widthStr.replace('px', ''), 10);
   }

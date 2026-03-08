@@ -1,5 +1,5 @@
 import { HomeAssistant } from 'custom-card-helpers';
-import { EnergyFlowCardPlusConfig } from '../energy-flow-card-plus-config';
+import { EnergyFlowCardCascadeConfig } from '../energy-flow-card-cascade-config';
 
 export const defaultValues = {
   maxFlowRate: 6,
@@ -13,7 +13,7 @@ export const defaultValues = {
   kwhMwhThreshold: 1000,
 };
 
-export function getDefaultConfig(hass: HomeAssistant): EnergyFlowCardPlusConfig {
+export function getDefaultConfig(hass: HomeAssistant): EnergyFlowCardCascadeConfig {
   function checkStrings(entiyId: string, testStrings: string[]): boolean {
     const friendlyName = hass.states[entiyId].attributes.friendly_name;
     return testStrings.some(str => entiyId.includes(str) || friendlyName?.includes(str));
@@ -33,7 +33,7 @@ export function getDefaultConfig(hass: HomeAssistant): EnergyFlowCardPlusConfig 
   const firstSolarEnergyEntity = powerEntities.filter(entityId => checkStrings(entityId, solarTests))[0];
 
   return {
-    type: 'custom:energy-flow-card-plus',
+    type: 'custom:energy-flow-card-cascade',
     entities: {
       battery: {
         entity: {

@@ -1,7 +1,7 @@
 {
-  "name": "energy-flow-card-plus",
+  "name": "energy-flow-card-cascade",
   "version": "0.1.2",
-  "description": "Energy Flow Card Plus",
+  "description": "Energy Flow Card Cascade",
   "keywords": [
     "home-assistant",
     "homeassistant",
@@ -11,8 +11,8 @@
     "custom-cards",
     "dashboard"
   ],
-  "module": "energy-flow-card-plus.js",
-  "repository": "git@github.com:flixlix/energy-flow-card-plus.git",
+  "module": "energy-flow-card-cascade.js",
+  "repository": "git@github.com:flixlix/energy-flow-card-cascade.git",
   "author": "Luca Félix <luca.ziegler.felix@gmail.com>",
   "dependencies": {
     "@mdi/js": "^7.2.96",

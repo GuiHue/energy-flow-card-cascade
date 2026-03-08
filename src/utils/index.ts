@@ -11,7 +11,7 @@ import {
   Section,
   SectionConfig,
 } from '../types';
-import { EnergyFlowCardPlusConfig } from '../energy-flow-card-plus-config';
+import { EnergyFlowCardCascadeConfig } from '../energy-flow-card-cascade-config';
 
 export function cloneObj<T extends Record<string, unknown>>(obj: T): T {
   return JSON.parse(JSON.stringify(obj));
