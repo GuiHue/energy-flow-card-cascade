@@ -42,12 +42,12 @@
 
 ### Editor
 
-- [ ] **EDIT-01**: Add grid_house editor sub-page reusing existing grid schema
-- [ ] **EDIT-02**: Add grid_main editor sub-page reusing existing grid schema
-- [ ] **EDIT-03**: Add intermediate editor page with drag-and-drop sortable device list
-- [ ] **EDIT-04**: Intermediate row editor with entity picker, edit/delete per device, ha-form with intermediate schema
+- [x] **EDIT-01**: Add grid_house editor sub-page reusing existing grid schema
+- [x] **EDIT-02**: Add grid_main editor sub-page reusing existing grid schema
+- [x] **EDIT-03**: Add intermediate editor page with drag-and-drop sortable device list
+- [x] **EDIT-04**: Intermediate row editor with entity picker, edit/delete per device, ha-form with intermediate schema
 - [x] **EDIT-05**: Add intermediate schema (entity, name, icon, colors, secondary_info, flowFromGridHouse, flowFromGridMain, tap_action)
-- [ ] **EDIT-06**: Add sidebar navigation items for grid_house, grid_main, intermediate pages
+- [x] **EDIT-06**: Add sidebar navigation items for grid_house, grid_main, intermediate pages
 
 ### Localization
 
@@ -106,12 +106,12 @@
 | MK8-10 | Phase 3 | Complete |
 | MK8-11 | Phase 3 | Complete |
 | MK8-12 | Phase 3 | Complete |
-| EDIT-01 | Phase 4 | Pending |
-| EDIT-02 | Phase 4 | Pending |
-| EDIT-03 | Phase 4 | Pending |
-| EDIT-04 | Phase 4 | Pending |
+| EDIT-01 | Phase 4 | Complete |
+| EDIT-02 | Phase 4 | Complete |
+| EDIT-03 | Phase 4 | Complete |
+| EDIT-04 | Phase 4 | Complete |
 | EDIT-05 | Phase 4 | Complete |
-| EDIT-06 | Phase 4 | Pending |
+| EDIT-06 | Phase 4 | Complete |
 | L10N-01 | Phase 4 | Complete |
 
 **Coverage:**
