@@ -204,8 +204,10 @@ export type IndividualDeviceType = {
 };
 
 export type IntermediateDeviceType = IndividualDeviceType & {
-  flowFromGridHouse?: string; // entity ID for override sensor
-  flowFromGridMain?: string; // entity ID for override sensor
+  flow_overrides?: {
+    flowFromGridHouse?: string; // entity ID for override sensor
+    flowFromGridMain?: string; // entity ID for override sensor
+  };
 };
 
 export type EntityType =

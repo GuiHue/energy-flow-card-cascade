@@ -135,6 +135,24 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       );
     }
 
+    // Migrate flat flowFromGridHouse/flowFromGridMain to flow_overrides sub-object
+    for (const key of ['intermediate1', 'intermediate2'] as const) {
+      const iConfig = (config.entities as any)?.[key];
+      if (iConfig && (iConfig.flowFromGridHouse !== undefined || iConfig.flowFromGridMain !== undefined)) {
+        if (!iConfig.flow_overrides) {
+          iConfig.flow_overrides = {};
+        }
+        if (iConfig.flowFromGridHouse !== undefined) {
+          iConfig.flow_overrides.flowFromGridHouse = iConfig.flow_overrides.flowFromGridHouse ?? iConfig.flowFromGridHouse;
+          delete iConfig.flowFromGridHouse;
+        }
+        if (iConfig.flowFromGridMain !== undefined) {
+          iConfig.flow_overrides.flowFromGridMain = iConfig.flow_overrides.flowFromGridMain ?? iConfig.flowFromGridMain;
+          delete iConfig.flowFromGridMain;
+        }
+      }
+    }
+
     if (typeof config !== 'object') {
       throw new Error(localize('common.invalid_configuration'));
     } else if (!config.entities || (!config.entities?.battery?.entity && !config.entities?.grid?.entity && !config.entities?.solar?.entity)) {
@@ -667,8 +685,8 @@ export default class EnergyFlowCardPlus extends SubscribeMixin(LitElement) {
       invertAnimation: config?.inverted_animation || false,
       showDirection: config?.show_direction || false,
       calculateFlowRate: config?.calculate_flow_rate,
-      flowFromGridHouse: config?.flowFromGridHouse,
-      flowFromGridMain: config?.flowFromGridMain,
+      flowFromGridHouse: config?.flow_overrides?.flowFromGridHouse,
+      flowFromGridMain: config?.flow_overrides?.flowFromGridMain,
       secondary: {
         entity: config?.secondary_info?.entity,
         template: config?.secondary_info?.template,
