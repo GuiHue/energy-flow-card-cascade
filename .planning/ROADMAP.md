@@ -99,6 +99,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
+- [ ] 05-01-PLAN.md — Create Phase 3 VERIFICATION.md, remove debug CSS, fix SUMMARY frontmatter and REQUIREMENTS.md traceability
 
 ## Progress
 
