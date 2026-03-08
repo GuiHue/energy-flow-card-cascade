@@ -50,6 +50,7 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
     if (!this.hass || !this._config) {
       return nothing;
     }
+    const hasMk8 = !!this._config?.entities?.grid_main;
     const data = {
       ...this._config,
       energy_date_selection: this._config.energy_date_selection ?? true,
@@ -68,7 +69,7 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
         <ha-form
           .hass=${this.hass}
           .data=${data}
-          .schema=${entitiesSchema(localize)}
+          .schema=${entitiesSchema(localize, hasMk8)}
           .computeLabel=${this._computeLabelCallback}
           @value-changed=${this._valueChanged}
           class="entities-section"
@@ -89,6 +90,23 @@ export class EnergyFlowCardPlusEditor extends LitElement implements LovelaceCard
     if (!this._config || !this.hass) {
       return;
     }
+
+    // Handle "Enable Grid Main" toggle -- UI-only field, not persisted
+    if (config?.entities?.grid?._enable_grid_main !== undefined) {
+      const enabling = !!config.entities.grid._enable_grid_main;
+      // Remove the UI-only field from config
+      delete config.entities.grid._enable_grid_main;
+
+      if (enabling) {
+        // Activate MK8 mode: create empty grid_main entry
+        config.entities = { ...config.entities, grid_main: {} };
+      } else {
+        // Deactivate MK8 mode: remove grid_main, intermediate1, intermediate2
+        const { grid_main, intermediate1, intermediate2, ...restEntities } = config.entities;
+        config.entities = restEntities;
+      }
+    }
+
     fireEvent(this, 'config-changed', { config });
   }
 
